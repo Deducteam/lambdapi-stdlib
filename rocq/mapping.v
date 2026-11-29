@@ -1,4 +1,4 @@
-From Stdlib Require Export Classical_Prop ClassicalEpsilon Bool Nat List.
+From Stdlib Require Export Classical_Prop ClassicalEpsilon Bool Arith List.
 
 (* Prop *)
 
@@ -18,8 +18,11 @@ Proof. destruct h. exact (i x H). Qed.
 
 (* HOL *)
 
-Definition arr a (b : Type') := {| type := a -> b; el := fun _ => el b |}.
-Canonical arr.
+Definition arrowd (A: Type') (B: A -> Type'): Type'
+ := {| type := forall x:A, B x; el := fun x:A => el (B x) |}.
+Canonical arrowd.
+
+Definition arrow (A B: Type'): Type' := arrowd A (fun _ => B).
 
 (* Eq *)
 
@@ -55,6 +58,9 @@ Definition nat' := {| type := nat; el := 0 |}.
 Canonical nat'.
 
 Definition is0 n := match n with 0 => true | _ => false end.
+
+Definition geb n m := leb m n.
+Definition gtb n m := leb (S m) n.
 
 (* Prod *)
 

@@ -36,7 +36,8 @@ builtin "@ex_intro" ≔ FOL.{|∃ᵢ|};
 builtin "@ex_elim" ≔ FOL.{|∃ₑ|};
 
 // HOL
-builtin "arr" ≔ HOL.{|⤳|};
+builtin "arrow" ≔ HOL.{|⤳|};
+builtin "arrowd" ≔ HOL.{|⤳d|};
 
 // Eq
 builtin "@eq" ≔ Eq.{|=|};
@@ -81,9 +82,10 @@ builtin "@eps_spec" ≔ Epsilon.{|εᵢ|};
 
 // Nat
 builtin "nat" ≔ Nat.{|ℕ|};
-builtin "nat" ≔ Nat.nat;
 builtin "O" ≔ Nat._0;
 builtin "S" ≔ Nat.{|+1|};
+builtin "nat_ind" ≔ Nat.{|ind_ℕ|};
+builtin "nat" ≔ Nat.nat;
 builtin "is0" ≔ Nat.is0;
 builtin "Nat.add" ≔ Nat.{|+|};
 builtin "Nat.sub" ≔ Nat.{|-|};
@@ -91,6 +93,15 @@ builtin "Nat.pred" ≔ Nat.{|∸1|};
 builtin "Nat.mul" ≔ Nat.{|*|};
 builtin "Nat.leb" ≔ Nat.{|≤|};
 builtin "Nat.ltb" ≔ Nat.{|<|};
+builtin "geb" ≔ Nat.{|≥|};
+builtin "gtb" ≔ Nat.{|>|};
+builtin "Nat.eqb" ≔ Nat.eqn;
+builtin "Nat.even" ≔ Nat.even;
+builtin "Nat.max" ≔ Nat.max;
+builtin "Nat.min" ≔ Nat.min;
+builtin "Nat.pow" ≔ Nat.{|^|};
+builtin "Stdlib.Arith.Factorial.fact" ≔ Nat.{|!|};
+builtin "Nat.div2" ≔ Nat.div2;
 
 // List
 builtin "List" ≔ List.{|𝕃|};
