@@ -32,6 +32,8 @@ builtin "@snd" ≔ Prod.{|₂|};
 // FOL
 builtin "@all" ≔ FOL.{|∀|};
 builtin "@ex" ≔ FOL.{|∃|};
+builtin "@ex_intro" ≔ FOL.{|∃ᵢ|};
+builtin "@ex_elim" ≔ FOL.{|∃ₑ|};
 
 // HOL
 builtin "arr" ≔ HOL.{|⤳|};
@@ -47,6 +49,7 @@ builtin "bool" ≔ Bool.{|𝔹|};
 builtin "bool" ≔ Bool.bool;
 builtin "true" ≔ Bool.true;
 builtin "false" ≔ Bool.false;
+builtin "bool_ind" ≔ Bool.{|ind_𝔹|};
 builtin "Is_true" ≔ Bool.istrue;
 builtin "negb" ≔ Bool.not;
 builtin "orb" ≔ Bool.or;
@@ -58,12 +61,18 @@ builtin "xorb" ≔ Bool.xorb;
 builtin "@classic" ≔ Classic.em; 
 
 // Comp
-builtin "comparison" ≔ Comp.comp;
 builtin "comparison" ≔ Comp.Comp;
-builtin "CompOpp" ≔ Comp.opp;
+builtin "Lt" ≔ Comp.Lt;
+builtin "Gt" ≔ Comp.Gt;
+builtin "Eq" ≔ Comp.Eq;
+builtin "comparison_ind" ≔ Comp.ind_Comp;
+builtin "comparison" ≔ Comp.comp;
 builtin "isEq" ≔ Comp.isEq;
 builtin "isLt" ≔ Comp.isLt;
-builtin "isGT" ≔ Comp.isGt;
+builtin "isGt" ≔ Comp.isGt;
+builtin "isLe" ≔ Comp.isLe;
+builtin "isGe" ≔ Comp.isGe;
+builtin "CompOpp" ≔ Comp.opp;
 builtin "case_Comp" ≔ Comp.case_Comp;
 
 // Epsilon
@@ -112,5 +121,10 @@ builtin "Quot" ≔ Quotient.{|⫽|};
 // DepProd
 builtin "DProd" ≔ DepProd.dprod;
 
-// DepProd
-//builtin "Subset" ≔ Subset.subset;
+// Subset
+builtin "@sig" ≔ Subset.Subset;
+builtin "@exist" ≔ Subset.mk;
+builtin "@sig_ind" ≔ Subset.ind_Subset;
+builtin "@subset" ≔ Subset.subset;
+builtin "@proj1_sig" ≔ Subset.elt;
+builtin "@proj2_sig" ≔ Subset.prf;
