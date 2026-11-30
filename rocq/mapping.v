@@ -74,6 +74,25 @@ Definition isH p := match p with xH => true | _ => false end.
 Definition projO p := match p with xO q => q | _ => p end.
 Definition projI p := match p with xI q => q | _ => p end.
 
+(* val is propositionally but not definitionally equal to Pos.to_nat:
+
+Definition iter_op {A} (op:A->A->A) :=
+  fix iter (p:positive) (a:A) : A :=
+  match p with
+    | 1 => a
+    | p~0 => iter p (op a a)
+    | p~1 => op a (iter p (op a a))
+  end.
+
+Definition to_nat (x:positive) : nat := iter_op plus x (S O). *)
+
+Fixpoint val p :=
+  match p with
+  | xH => 1
+  | xO q => 2 * val q
+  | xI q => S (2 * val q)
+  end.
+
 Definition compare_acc p c q := Pos.compare_cont c p q.
 
 (* Prod *)

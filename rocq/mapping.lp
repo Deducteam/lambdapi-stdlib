@@ -134,7 +134,7 @@ builtin "isH" ≔ Pos.isH;
 builtin "projO" ≔ Pos.projO;
 builtin "projI" ≔ Pos.projI;
 builtin "Pos.succ" ≔ Pos.succ;
-builtin "Pos.to_nat" ≔ Pos.val;
+builtin "val" ≔ Pos.val;
 builtin "Pos.add" ≔ Pos.add;
 builtin "Pos.add_carry" ≔ Pos.add_carry;
 builtin "Pos.pred_double" ≔ Pos.pos_pred_double;
