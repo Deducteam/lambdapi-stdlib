@@ -1,4 +1,5 @@
 From Stdlib Require Export Classical_Prop ClassicalEpsilon Bool Arith List PArith ZArith.
+From Stdlib Require Import Lia.
 
 (* Prop *)
 
@@ -135,3 +136,272 @@ Proof. intro h. unfold eps. apply epsilon_spec. exact h. Qed.
 Definition subset {A : Type'} {P: type A -> Prop} (h: @ex A (fun x : A => P x))
   : Type' := {| type := sig P; el := exist P (eps P) (eps_spec h) |}.
 Canonical subset.
+
+(* List *)
+
+Definition list' (A : Type') := {| type := list A; el := nil |}.
+Canonical list'.
+
+Section List.
+
+Context {A : Type'}.
+
+Implicit Types (x y : A) (l m : list A) (n : nat) (p : A -> bool).
+
+Definition isnil l := match l with nil => true | _ => false end.
+
+Definition nseq n x := repeat x n.
+Definition ncons n x l := repeat x n ++ l.
+Definition rcons l x := l ++ x :: nil.
+Definition indexes l := seq 0 (length l).
+Definition belast x l := removelast (x :: l).
+
+Definition last x l := List.last l x.
+
+(* nth x l n is propositionally but not definitionally equal to
+   List.nth n l x: on a variable n, List.nth n nil x does not reduce. *)
+Fixpoint nth x l n :=
+  match l, n with
+  | nil, _ => x
+  | y :: _, 0 => y
+  | _ :: l, S n => nth x l n
+  end.
+
+Definition nths x l := map (nth x l).
+
+Fixpoint set_nth x l n y :=
+  match n, l with
+  | 0, nil => y :: nil
+  | 0, _ :: l => y :: l
+  | S n, nil => x :: set_nth x nil n y
+  | S n, z :: l => z :: set_nth x l n y
+  end.
+
+Fixpoint rem_nth l n :=
+  match l, n with
+  | nil, _ => nil
+  | _ :: l, 0 => l
+  | x :: l, S n => x :: rem_nth l n
+  end.
+
+Fixpoint find p l :=
+  match l with
+  | nil => 0
+  | x :: l => if p x then 0 else S (find p l)
+  end.
+
+(* count p l is propositionally but not definitionally equal to
+   length (filter p l). *)
+Fixpoint count p l :=
+  match l with
+  | nil => 0
+  | x :: l => if p x then S (count p l) else count p l
+  end.
+
+Fixpoint split l : list A * list A :=
+  match l with
+  | x :: (y :: l) => let r := split l in (x :: fst r, y :: snd r)
+  | _ => (l, nil)
+  end.
+
+Section beq.
+
+Variable beq : A -> A -> bool.
+
+Fixpoint eql l m :=
+  match l, m with
+  | nil, nil => true
+  | x :: l, y :: m => beq x y && eql l m
+  | _, _ => false
+  end.
+
+Definition mem x l := existsb (beq x) l.
+
+Definition incl l m := forallb (fun x => mem x m) l.
+
+Fixpoint index x l :=
+  match l with
+  | nil => 0
+  | y :: l => if beq x y then 0 else S (index x l)
+  end.
+
+Definition is_constant l :=
+  match l with
+  | nil => true
+  | x :: l => if forallb (beq x) l then true else false
+  end.
+
+Fixpoint uniq l :=
+  match l with
+  | nil => true
+  | x :: l => if negb (mem x l) then uniq l else false
+  end.
+
+Fixpoint subseq l m :=
+  match l, m with
+  | nil, nil => true
+  | x :: l, y :: m => if beq x y then subseq l m else false
+  | _, _ => false
+  end.
+
+Fixpoint is_prefix l m :=
+  match l, m with
+  | nil, _ => true
+  | _ :: _, nil => false
+  | x :: l, y :: m => if beq x y then is_prefix l m else false
+  end.
+
+Definition is_infix l :=
+  match l with
+  | nil => fun _ => true
+  | x :: l =>
+    fix aux m :=
+      match m with
+      | nil => false
+      | y :: m => if beq x y then is_prefix l m else aux m
+      end
+  end.
+
+Definition infix_index l :=
+  match l with
+  | nil => fun _ => 0
+  | x :: l =>
+    fix aux m :=
+      match m with
+      | nil => 0
+      | y :: m =>
+        if beq x y then if is_prefix l m then 0 else S (length m)
+        else S (aux m)
+      end
+  end.
+
+Fixpoint undup l :=
+  match l with
+  | nil => nil
+  | x :: l => let l' := undup l in if mem x l' then l' else x :: l'
+  end.
+
+Fixpoint undup_first l :=
+  match l with
+  | nil => nil
+  | x :: l => x :: filter (fun y => negb (beq x y)) (undup_first l)
+  end.
+
+(* merge l nil is propositionally but not definitionally equal to l. *)
+Fixpoint merge l :=
+  match l with
+  | nil => fun m => m
+  | x :: l' =>
+    fix aux m :=
+      match m with
+      | nil => l
+      | y :: m' => if beq x y then x :: merge l' m else y :: aux m'
+      end
+  end.
+
+Fixpoint mergesort_aux n l :=
+  match n, l with
+  | S n, _ :: (_ :: _) =>
+    let s := split l in
+    merge (mergesort_aux n (fst s)) (mergesort_aux n (snd s))
+  | _, _ => l
+  end.
+
+Definition mergesort l := mergesort_aux (length l) l.
+
+End beq.
+
+End List.
+
+Fixpoint incr_nth l n :=
+  match n, l with
+  | 0, nil => 1 :: nil
+  | 0, k :: l => S k :: l
+  | S n, nil => 0 :: incr_nth nil n
+  | S n, k :: l => k :: incr_nth l n
+  end.
+
+Fixpoint Arr n (A B : Type') : Type :=
+  match n with 0 => B | S n => A -> Arr n A B end.
+
+Fixpoint seqn_acc {A : Type'} n (l : list A) : Arr n A (list A) :=
+  match n with
+  | 0 => rev_append l nil
+  | S n => fun x => seqn_acc n (x :: l)
+  end.
+
+Definition unzip1 {A B : Type'} (l : list (A * B)) : list A := map fst l.
+Definition unzip2 {A B : Type'} (l : list (A * B)) : list B := map snd l.
+
+Fixpoint all2 {A B : Type'} (p : A -> B -> bool) l m :=
+  match l, m with
+  | nil, nil => true
+  | x :: l, y :: m => p x y && all2 p l m
+  | _, _ => false
+  end.
+
+Definition foldl {A B : Type'} (f : A -> B -> A) x l := fold_left f l x.
+
+(* mergesort (x :: y :: l) is propositionally but not definitionally equal to
+   merge (mergesort (x :: fst (split l))) (mergesort (y :: snd (split l))).
+   So, we need to prove here the lemmas that rely on this equality. *)
+
+Lemma length_merge {A : Type'} (beq : A -> A -> bool) (l m : list A) :
+  length (merge beq l m) = length l + length m.
+Proof.
+  revert m. induction l as [|x l IHl]; intro m. reflexivity.
+  induction m as [|y m IHm]; simpl. rewrite Nat.add_0_r. reflexivity.
+  destruct (beq x y); simpl.
+  rewrite IHl. reflexivity.
+  simpl in IHm. rewrite IHm, Nat.add_succ_r. reflexivity.
+Qed.
+
+Lemma count_merge {A : Type'} (p : A -> bool) (beq : A -> A -> bool)
+  (l m : list A) : count p (merge beq l m) = count p l + count p m.
+Proof.
+  revert m. induction l as [|x l IHl]; intro m. reflexivity.
+  induction m as [|y m IHm]; simpl. rewrite Nat.add_0_r. reflexivity.
+  destruct (beq x y); simpl.
+  rewrite IHl. simpl. destruct (p x); reflexivity.
+  simpl in IHm. rewrite IHm. destruct (p x); destruct (p y); lia.
+Qed.
+
+Lemma list_ind2 {A : Type} (P : list A -> Prop) (P0 : P nil)
+  (P1 : forall x, P (x :: nil)) (P2 : forall x y l, P l -> P (x :: y :: l)) :
+  forall l, P l.
+Proof.
+  fix IH 1. intros [|x [|y l]]. exact P0. apply P1. apply P2. apply IH.
+Qed.
+
+Lemma length_split {A : Type'} (l : list A) :
+  length (fst (split l)) + length (snd (split l)) = length l.
+Proof.
+  induction l as [|x|x y l IH] using list_ind2; simpl; lia.
+Qed.
+
+Lemma count_split {A : Type'} (p : A -> bool) (l : list A) :
+  count p (fst (split l)) + count p (snd (split l)) = count p l.
+Proof.
+  induction l as [|x|x y l IH] using list_ind2; simpl.
+  reflexivity.
+  destruct (p x); reflexivity.
+  destruct (p x); destruct (p y); lia.
+Qed.
+
+Lemma size_mergesort {A : Type'} (beq : A -> A -> bool) (l : list A) :
+  length (mergesort beq l) = length l.
+Proof.
+  unfold mergesort. generalize (length l) at 1. intro n. revert l.
+  induction n as [|n IHn]; intros [|x [|y l]]; try reflexivity.
+  cbn [mergesort_aux]. cbv zeta.
+  rewrite length_merge, !IHn. apply length_split.
+Qed.
+
+Lemma count_mergesort {A : Type'} (p : A -> bool) (beq : A -> A -> bool)
+  (l : list A) : count p (mergesort beq l) = count p l.
+Proof.
+  unfold mergesort. generalize (length l). intro n. revert l.
+  induction n as [|n IHn]; intros [|x [|y l]]; try reflexivity.
+  cbn [mergesort_aux]. cbv zeta.
+  rewrite count_merge, !IHn. apply count_split.
+Qed.
