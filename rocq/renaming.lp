@@ -1,3 +1,4 @@
+// DO NOT EDIT. FILE AUTOMATICALLY GENERATED.
 builtin "implyeqOr" ≔ {|⇒=∨|};
 builtin "implytop" ≔ {|⇒⊤|};
 builtin "implybot" ≔ {|⇒⊥|};
