@@ -1,4 +1,4 @@
-From Stdlib Require Export Classical_Prop ClassicalEpsilon Bool Arith List.
+From Stdlib Require Export Classical_Prop ClassicalEpsilon Bool Arith List PArith.
 
 (* Prop *)
 
@@ -61,6 +61,20 @@ Definition is0 n := match n with 0 => true | _ => false end.
 
 Definition geb n m := leb m n.
 Definition gtb n m := leb (S m) n.
+
+(* Pos *)
+
+Definition positive' := {| type := positive; el := xH |}.
+Canonical positive'.
+
+Definition isI p := match p with xI _ => true | _ => false end.
+Definition isO p := match p with xO _ => true | _ => false end.
+Definition isH p := match p with xH => true | _ => false end.
+
+Definition projO p := match p with xO q => q | _ => p end.
+Definition projI p := match p with xI q => q | _ => p end.
+
+Definition compare_acc p c q := Pos.compare_cont c p q.
 
 (* Prod *)
 

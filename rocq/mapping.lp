@@ -126,7 +126,21 @@ builtin "positive" ≔ Pos.{|ℙ|};
 builtin "xI" ≔ Pos.I;
 builtin "xO" ≔ Pos.O;
 builtin "xH" ≔ Pos.H;
-builtin "poitisve_ind" ≔ Pos.{|ind_ℙ|};
+builtin "positive_ind" ≔ Pos.{|ind_ℙ|};
+builtin "positive" ≔ Pos.pos;
+builtin "isI" ≔ Pos.isI;
+builtin "isO" ≔ Pos.isO;
+builtin "isH" ≔ Pos.isH;
+builtin "projO" ≔ Pos.projO;
+builtin "projI" ≔ Pos.projI;
+builtin "Pos.succ" ≔ Pos.succ;
+builtin "Pos.to_nat" ≔ Pos.val;
+builtin "Pos.add" ≔ Pos.add;
+builtin "Pos.add_carry" ≔ Pos.add_carry;
+builtin "Pos.pred_double" ≔ Pos.pos_pred_double;
+builtin "compare_acc" ≔ Pos.compare_acc;
+builtin "Pos.compare" ≔ Pos.compare;
+builtin "Pos.mul" ≔ Pos.mul;
 
 // Z
 builtin "Z" ≔ Z.{|ℤ|};
