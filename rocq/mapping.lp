@@ -147,7 +147,22 @@ builtin "Z" ≔ Z.{|ℤ|};
 builtin "Z0" ≔ Z.Z0;
 builtin "Zpos" ≔ Z.Zpos;
 builtin "Zneg" ≔ Z.Zneg;
+builtin "Z_ind" ≔ Z.{|ind_ℤ|};
+builtin "Z" ≔ Z.int;
+builtin "isZ0" ≔ Z.isZ0;
+builtin "isZpos" ≔ Z.isZpos;
+builtin "isZneg" ≔ Z.isZneg;
+builtin "sign" ≔ Z.sign;
 builtin "Z.opp" ≔ Z.{|—|};
+builtin "Z.double" ≔ Z.double;
+builtin "Z.succ_double" ≔ Z.succ_double;
+builtin "Z.pred_double" ≔ Z.pred_double;
+builtin "Z.pos_sub" ≔ Z.sub;
+builtin "Z.add" ≔ Z.{|+|};
+builtin "Z.sub" ≔ Z.{|-|};
+builtin "Z.mul" ≔ Z.{|*|};
+builtin "power_pos" ≔ Z.power_pos;
+builtin "power" ≔ Z.{|^|};
 builtin "Z.compare" ≔ Z.{|≐|};
 
 // Quotient

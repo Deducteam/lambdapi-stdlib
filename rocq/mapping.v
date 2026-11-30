@@ -1,4 +1,4 @@
-From Stdlib Require Export Classical_Prop ClassicalEpsilon Bool Arith List PArith.
+From Stdlib Require Export Classical_Prop ClassicalEpsilon Bool Arith List PArith ZArith.
 
 (* Prop *)
 
@@ -94,6 +94,27 @@ Fixpoint val p :=
   end.
 
 Definition compare_acc p c q := Pos.compare_cont c p q.
+
+(* Z *)
+
+Definition Z' := {| type := Z; el := Z0 |}.
+Canonical Z'.
+
+Definition isZ0 x := match x with Z0 => true | _ => false end.
+Definition isZpos x := match x with Zpos _ => true | _ => false end.
+Definition isZneg x := match x with Zneg _ => true | _ => false end.
+
+Definition sign x := match x with Zneg _ => Zneg xH | _ => Zpos xH end.
+
+Fixpoint power_pos x p :=
+  match p with
+  | xH => x
+  | xO q => let y := power_pos x q in Z.mul y y
+  | xI q => let y := power_pos x q in Z.mul x (Z.mul y y)
+  end.
+
+Definition power x y :=
+  match y with Z0 => Zpos xH | Zpos p => power_pos x p | Zneg _ => Z0 end.
 
 (* Prod *)
 
