@@ -100,8 +100,18 @@ builtin "Nat.even" ≔ Nat.even;
 builtin "Nat.max" ≔ Nat.max;
 builtin "Nat.min" ≔ Nat.min;
 builtin "Nat.pow" ≔ Nat.{|^|};
-builtin "Stdlib.Arith.Factorial.fact" ≔ Nat.{|!|};
+builtin "Stdlib.Arith.Factorial.fact" ≔ Nat.!;
 builtin "Nat.div2" ≔ Nat.div2;
+builtin "Nat.odd" ≔ Nat.odd;
+builtin "Nat.double" ≔ Nat.double;
+builtin "Nat.shiftl" ≔ Nat.{|<<<|};
+builtin "Nat.shiftr" ≔ Nat.{|>>>|};
+builtin "Nat.bitwise" ≔ Nat.bitwise;
+builtin "Nat.land" ≔ Nat.{|&&|};
+builtin "Nat.lor" ≔ Nat.{|⎪⎪|};
+builtin "Nat.ldiff" ≔ Nat.diff;
+builtin "Nat.lxor" ≔ Nat.xor;
+builtin "Nat.testbit" ≔ Nat.testbit;
 
 // List
 builtin "List" ≔ List.{|𝕃|};
