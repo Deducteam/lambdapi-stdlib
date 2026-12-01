@@ -485,6 +485,11 @@ Proof.
   rewrite count_merge, !IHn. apply count_split.
 Qed.
 
+(* Impred *)
+
+Definition Prop' := {| type := Prop; el := True |}.
+Canonical Prop'.
+
 (* PropExt *)
 
 Lemma propExt (p q : Prop) : (p -> q) -> (q -> p) -> p = q.

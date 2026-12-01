@@ -288,5 +288,8 @@ builtin "@subset" ≔ Subset.subset;
 builtin "@proj1_sig" ≔ Subset.elt;
 builtin "@proj2_sig" ≔ Subset.prf;
 
+// Impred
+builtin "Prop" ≔ Impred.o;
+
 // PropExt
 builtin "propExt" ≔ PropExt.propExt;
