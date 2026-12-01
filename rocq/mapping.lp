@@ -49,6 +49,45 @@ builtin "@is_inl" ≔ Coprod.is_inl;
 builtin "Stdlib.Strings.String.string" ≔ String.String;
 builtin "Stdlib.Strings.String.string" ≔ String.string;
 
+// Univ
+builtin "level" ≔ Univ.L;
+builtin "level_prop" ≔ Univ.prop;
+builtin "level_set" ≔ Univ.set_;
+builtin "univ" ≔ Univ.U;
+builtin "univ_el" ≔ Univ.{|η|};
+
+// Tactic
+builtin "Tactic" ≔ Tactic.Tactic;
+builtin "tac_admit" ≔ Tactic.{|#admit|};
+builtin "tac_all_hyps" ≔ Tactic.{|#all_hyps|};
+builtin "tac_apply" ≔ Tactic.{|#apply|};
+builtin "tac_assume" ≔ Tactic.{|#assume|};
+builtin "tac_assumption" ≔ Tactic.{|#assumption|};
+builtin "tac_change" ≔ Tactic.{|#change|};
+builtin "tac_fail" ≔ Tactic.{|#fail|};
+builtin "tac_first_hyp" ≔ Tactic.{|#first_hyp|};
+builtin "tac_focus" ≔ Tactic.{|#focus|};
+builtin "tac_generalize" ≔ Tactic.{|#generalize|};
+builtin "tac_have" ≔ Tactic.{|#have|};
+builtin "tac_induction" ≔ Tactic.{|#induction|};
+builtin "tac_orelse" ≔ Tactic.{|#orelse|};
+builtin "tac_print" ≔ Tactic.{|#print|};
+builtin "tac_refine" ≔ Tactic.{|#refine|};
+builtin "tac_reflexivity" ≔ Tactic.{|#reflexivity|};
+builtin "tac_remove" ≔ Tactic.{|#remove|};
+builtin "tac_repeat" ≔ Tactic.{|#repeat|};
+builtin "tac_rewrite" ≔ Tactic.{|#rewrite|};
+builtin "tac_set" ≔ Tactic.{|#set|};
+builtin "tac_simplify" ≔ Tactic.{|#simplify|};
+builtin "tac_simplify_beta" ≔ Tactic.{|#simplify_beta|};
+builtin "tac_solve" ≔ Tactic.{|#solve|};
+builtin "tac_symmetry" ≔ Tactic.{|#symmetry|};
+builtin "tac_try" ≔ Tactic.{|#try|};
+builtin "tac_why3" ≔ Tactic.{|#why3|};
+builtin "tac_compose" ≔ Tactic.{|&|};
+builtin "tac_nothing" ≔ Tactic.nothing;
+builtin "tac_times" ≔ Tactic.times;
+
 // FOL
 builtin "@all" ≔ FOL.{|∀|};
 builtin "@ex" ≔ FOL.{|∃|};

@@ -151,6 +151,57 @@ Definition string' :=
      el := Stdlib.Strings.String.EmptyString |}.
 Canonical string'.
 
+(* Univ *)
+
+Inductive level := level_prop | level_set.
+
+Definition univ (l : level) : Type :=
+  match l with level_prop => Prop | level_set => Type' end.
+
+Definition univ_el (l : level) : univ l -> Type :=
+  match l with level_prop => fun P => P | level_set => fun A => type A end.
+
+(* Tactic *)
+
+Inductive Tactic : Type :=
+| tac_admit
+| tac_all_hyps (f : forall l (a : univ l), univ_el l a -> Tactic)
+| tac_apply l (a : univ l) (x : univ_el l a)
+| tac_assume (s : Stdlib.Strings.String.string) l (a : univ l)
+    (f : univ_el l a -> Tactic)
+| tac_assumption
+| tac_change l (a : univ l) (x : univ_el l a)
+| tac_compose (t u : Tactic)
+| tac_fail
+| tac_first_hyp (f : forall l (a : univ l), univ_el l a -> Tactic)
+| tac_focus (s : Stdlib.Strings.String.string)
+| tac_generalize l (a : univ l) (x : univ_el l a)
+| tac_have (s : Stdlib.Strings.String.string) l (a : univ l) (x : univ_el l a)
+| tac_induction
+| tac_orelse (t u : Tactic)
+| tac_print (s : Stdlib.Strings.String.string)
+| tac_refine (s : Stdlib.Strings.String.string)
+| tac_reflexivity
+| tac_remove l (a : univ l) (x : univ_el l a)
+| tac_repeat (t : Tactic)
+| tac_rewrite (s p : Stdlib.Strings.String.string) l (a : univ l)
+    (x : univ_el l a)
+| tac_set (s : Stdlib.Strings.String.string) l (a : univ l) (x : univ_el l a)
+| tac_simplify
+| tac_simplify_beta
+| tac_solve
+| tac_symmetry
+| tac_try (t : Tactic)
+| tac_why3.
+
+Definition tac_nothing := tac_try tac_fail.
+
+Fixpoint tac_times n t :=
+  match n with
+  | 0 => tac_nothing
+  | S n => tac_compose t (tac_times n t)
+  end.
+
 (* Epsilon *)
 
 Definition eps {A : Type'} (P: type A -> Prop): type A
