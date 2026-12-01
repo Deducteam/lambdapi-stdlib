@@ -1,4 +1,5 @@
 From Stdlib Require Export Classical_Prop ClassicalEpsilon Bool Arith List PArith ZArith.
+From Stdlib Require Export FunctionalExtensionality.
 From Stdlib Require Import Lia PropExtensionality.
 (* Not imported because it would hide functions on lists like length. *)
 From Stdlib Require String.

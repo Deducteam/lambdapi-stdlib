@@ -293,3 +293,6 @@ builtin "Prop" ≔ Impred.o;
 
 // PropExt
 builtin "propExt" ≔ PropExt.propExt;
+
+// FunExt
+builtin "@functional_extensionality" ≔ FunExt.funExt;
