@@ -131,6 +131,17 @@ Canonical prod'.
 Definition option' (A : Type') := {| type := option A; el := None |}.
 Canonical option'.
 
+(* Coprod *)
+
+Definition sum' (A B : Type') := {| type := sum A B; el := inl (el A) |}.
+Canonical sum'.
+
+Definition sum_case {A B C : Type'} (s : sum A B) (f : A -> C) (g : B -> C) :=
+  match s with inl x => f x | inr y => g y end.
+
+Definition is_inl {A B : Type'} (s : sum A B) :=
+  match s with inl _ => True | inr _ => False end.
+
 (* Epsilon *)
 
 Definition eps {A : Type'} (P: type A -> Prop): type A

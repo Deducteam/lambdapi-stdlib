@@ -36,6 +36,15 @@ builtin "option" ≔ Option.option;
 builtin "@None" ≔ Option.none;
 builtin "@Some" ≔ Option.some;
 
+// Coprod
+builtin "sum" ≔ Coprod.Sum;
+builtin "sum" ≔ Coprod.sum;
+builtin "@inl" ≔ Coprod.inl;
+builtin "@inr" ≔ Coprod.inr;
+builtin "@sum_ind" ≔ Coprod.ind_Sum;
+builtin "@sum_case" ≔ Coprod.sum_case;
+builtin "@is_inl" ≔ Coprod.is_inl;
+
 // FOL
 builtin "@all" ≔ FOL.{|∀|};
 builtin "@ex" ≔ FOL.{|∃|};
