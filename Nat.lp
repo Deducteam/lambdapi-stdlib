@@ -2027,15 +2027,30 @@ begin induction { reflexivity } { assume x ih; apply ih } end;
 
 symbol Odd n ≔ (`∃ k, (2 * k + 1) = n);
 
-symbol Odd2 n : π (Odd n) → π (Odd (n + 2));
+symbol Odd2 n : π (Odd n) → π (Odd (n + 2)) ≔
+begin
+  assume n h; refine ∃ₑ h _; assume k hk; apply ∃ᵢ (k +1);
+  rewrite left hk; simplify rule off; rewrite mulnS; rewrite addnA;
+  refine addnC 2 (2 * k + 1)
+end;
 
-symbol odd_spec n : π (Odd n) → π (odd n = true);
+symbol odd_spec n : π (Odd n) → π (odd n = true) ≔
+begin
+  assume n h; refine ∃ₑ h _; assume k hk;
+  rewrite left hk; rewrite mul2n; rewrite addnC (k + k) _1;
+  apply istrue=true (odd_addnnS k)
+end;
 
 symbol Even n ≔ (`∃ k, 2 * k = n);
 
-symbol even_spec n : π (Even n) → π (even n = true);
+symbol even_spec n : π (Even n) → π (even n = true) ≔
+begin
+  assume n h; refine ∃ₑ h _; assume k hk;
+  rewrite left hk; rewrite mul2n; apply istrue=true (even_addnn k)
+end;
 
-symbol odd_bitwise op n a b : π (odd (bitwise op (n +1) a b) = op (odd a) (odd b)) ≔
+symbol odd_bitwise op n a b:
+  π (odd (bitwise op (n +1) a b) = op (odd a) (odd b)) ≔
 begin
   assume op n a b;
   simplify bitwise;
