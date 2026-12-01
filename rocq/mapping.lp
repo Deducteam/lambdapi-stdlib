@@ -31,6 +31,11 @@ builtin "@prod_ind" ≔ Prod.ind_Prod;
 builtin "@fst" ≔ Prod.{|₁|};
 builtin "@snd" ≔ Prod.{|₂|};
 
+// Option
+builtin "option" ≔ Option.option;
+builtin "@None" ≔ Option.none;
+builtin "@Some" ≔ Option.some;
+
 // FOL
 builtin "@all" ≔ FOL.{|∀|};
 builtin "@ex" ≔ FOL.{|∃|};

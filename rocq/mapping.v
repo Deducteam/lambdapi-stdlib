@@ -126,6 +126,11 @@ Definition prod' (A B : Type')
   := {| type := prod A B; el := pair (el A) (el B) |}.
 Canonical prod'.
 
+(* Option *)
+
+Definition option' (A : Type') := {| type := option A; el := None |}.
+Canonical option'.
+
 (* Epsilon *)
 
 Definition eps {A : Type'} (P: type A -> Prop): type A
