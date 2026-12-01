@@ -264,7 +264,7 @@ end;
 
 // Simplifications on Equalities
 
-opaque symbol =_refl t (x : τ t) : π ((x = x) = ⊤) ≔
+opaque symbol refl=⊤ t (x : τ t) : π ((x = x) = ⊤) ≔
 begin
   assume t x;
   refine propExt (x = x) ⊤ _ _
@@ -272,7 +272,7 @@ begin
     {assume h1; refine eq_refl x}
 end;
 
-opaque symbol ¬=_irrefl t (x : τ t) : π (¬ (x = x) = ⊥) ≔
+opaque symbol ¬refl=⊥ t (x : τ t) : π (¬ (x = x) = ⊥) ≔
 begin
   assume t x;
   refine propExt (¬ (x = x)) ⊥ _ _
