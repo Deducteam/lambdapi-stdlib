@@ -3,6 +3,7 @@ From Stdlib Require Export FunctionalExtensionality.
 From Stdlib Require Import Lia PropExtensionality.
 (* Not imported because it would hide functions on lists like length. *)
 From Stdlib Require String.
+#[warnings="-stdlib-vector"] From Stdlib Require VectorDef.
 
 (* Prop *)
 
@@ -518,3 +519,64 @@ Fixpoint disj_list (l : list Prop) : Prop :=
 
 Definition preserves_contents (f : list nat) (l : list Prop) : bool :=
   incl Nat.eqb (indexes l) f.
+
+(* NaryFun *)
+
+Definition VSet := Stdlib.Vectors.VectorDef.t Type'.
+Definition vnil : VSet 0 := Stdlib.Vectors.VectorDef.nil Type'.
+Definition vcons (t : Type') n (ts : VSet n) : VSet (S n) :=
+  Stdlib.Vectors.VectorDef.cons Type' t n ts.
+Definition VSet_ind := @Stdlib.Vectors.VectorDef.t_ind Type'.
+Definition vtl n (ts : VSet (S n)) : VSet n := Stdlib.Vectors.VectorDef.tl ts.
+Definition vcst n (t : Type') : VSet n := Stdlib.Vectors.VectorDef.const t n.
+
+Fixpoint nfun n (ts : VSet n) (b : Type') : Type' :=
+  match ts with
+  | Stdlib.Vectors.VectorDef.nil _ => b
+  | Stdlib.Vectors.VectorDef.cons _ t n ts => arrow t (nfun n ts b)
+  end.
+
+Definition Endo n (a : Type') : Type := nfun n (vcst n a) a.
+
+Fixpoint nlift (a b : Type') n (ts : VSet n) (op : a -> b)
+  : nfun n ts a -> nfun n ts b :=
+  match ts with
+  | Stdlib.Vectors.VectorDef.nil _ => fun f => op f
+  | Stdlib.Vectors.VectorDef.cons _ t n ts =>
+    fun f x => nlift a b n ts op (f x)
+  end.
+
+Fixpoint nlift2 (a b c : Type') n (ts : VSet n) (op : a -> b -> c)
+  : nfun n ts a -> nfun n ts b -> nfun n ts c :=
+  match ts with
+  | Stdlib.Vectors.VectorDef.nil _ => fun f g => op f g
+  | Stdlib.Vectors.VectorDef.cons _ t n ts =>
+    fun f g x => nlift2 a b c n ts op (f x) (g x)
+  end.
+
+Fixpoint ncong n (ts : VSet n) (r : Type')
+  : nfun n ts r -> nfun n ts r -> Prop :=
+  match ts with
+  | Stdlib.Vectors.VectorDef.nil _ => fun f g => f = g
+  | Stdlib.Vectors.VectorDef.cons _ t n ts =>
+    fun f g => forall x y, x = y -> ncong n ts r (f x) (g y)
+  end.
+
+Fixpoint nsubst n (ts : VSet n)
+  : nfun n ts Prop' -> nfun n ts Prop' -> Prop :=
+  match ts with
+  | Stdlib.Vectors.VectorDef.nil _ => fun f g => f -> g
+  | Stdlib.Vectors.VectorDef.cons _ t n ts =>
+    fun f g => forall x y, x = y -> nsubst n ts (f x) (g y)
+  end.
+
+Fixpoint nquant (q : forall a : Type', (a -> Prop) -> Prop) n (ts : VSet n)
+  : nfun n ts Prop' -> Prop :=
+  match ts with
+  | Stdlib.Vectors.VectorDef.nil _ => fun p => p
+  | Stdlib.Vectors.VectorDef.cons _ t n ts =>
+    fun p => q t (fun x => nquant q n ts (p x))
+  end.
+
+Definition nall n := nquant (fun a => @all a) n.
+Definition nex n := nquant (fun a => @ex a) n.

@@ -10,7 +10,7 @@ builtin "and" ≔ Props.{|∧|};
 builtin "@conj" ≔ Props.{|∧ᵢ|};
 builtin "@proj1" ≔ Props.{|∧ₑ₁|};
 builtin "@proj2" ≔ Props.{|∧ₑ₂|};
-builtin "\/" ≔ Props.{|∨|};
+builtin "or" ≔ Props.{|∨|};
 builtin "@or_introl" ≔ Props.{|∨ᵢ₁|};
 builtin "@or_intror" ≔ Props.{|∨ᵢ₂|};
 builtin "or_elim" ≔ Props.{|∨ₑ|};
@@ -303,3 +303,20 @@ builtin "conj_list" ≔ Conj.conj;
 // Disj
 builtin "disj_list" ≔ Disj.disj;
 builtin "preserves_contents" ≔ Disj.preserves_contents;
+
+// NaryFun
+builtin "VSet" ≔ NaryFun.VSet;
+builtin "vnil" ≔ NaryFun.{|◃|};
+builtin "vcons" ≔ NaryFun.{|▹|};
+builtin "VSet_ind" ≔ NaryFun.ind_VSet;
+builtin "vtl" ≔ NaryFun.tl;
+builtin "vcst" ≔ NaryFun.vcst;
+builtin "nfun" ≔ NaryFun.fun;
+builtin "Endo" ≔ NaryFun.Endo;
+builtin "nlift" ≔ NaryFun.lift;
+builtin "nlift2" ≔ NaryFun.lift2;
+builtin "ncong" ≔ NaryFun.cong;
+builtin "nsubst" ≔ NaryFun.subst;
+builtin "nquant" ≔ NaryFun.{|quantₙ|};
+builtin "nall" ≔ NaryFun.{|∀ₙ|};
+builtin "nex" ≔ NaryFun.{|∃ₙ|};
