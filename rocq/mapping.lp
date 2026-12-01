@@ -13,6 +13,7 @@ builtin "@proj2" ≔ Props.{|∧ₑ₂|};
 builtin "\/" ≔ Props.{|∨|};
 builtin "@or_introl" ≔ Props.{|∨ᵢ₁|};
 builtin "@or_intror" ≔ Props.{|∨ᵢ₂|};
+builtin "or_elim" ≔ Props.{|∨ₑ|};
 builtin "@ex_intro" ≔ Props.{|∃ᵢ|};
 builtin "@ex_elim" ≔ Props.{|∃ₑ|};
 builtin "iff" ≔ Props.{|⇔|};

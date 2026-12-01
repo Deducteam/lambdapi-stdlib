@@ -98,7 +98,6 @@ builtin "Ortop" ≔ {|∨⊤|};
 builtin "Orbot" ≔ {|∨⊥|};
 builtin "Or_assoc" ≔ {|∨_assoc|};
 builtin "Or_com" ≔ {|∨_com|};
-builtin "Ore" ≔ {|∨ₑ|};
 builtin "Oren" ≔ {|∨ₑₙ|};
 builtin "Or_idem" ≔ {|∨_idem|};
 builtin "Orin" ≔ {|∨ᵢₙ|};

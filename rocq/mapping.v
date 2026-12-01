@@ -5,6 +5,9 @@ From Stdlib Require Import Lia.
 
 Definition imp (p q : Prop) : Prop := p -> q.
 
+Lemma or_elim (P Q R: Prop): P \/ Q -> (P -> R) -> (Q -> R) -> R.
+Proof. intros [h|h] pr qr; auto. Qed.
+
 (* Set *)
 
 Record Type' := { type :> Type; el : type }.
