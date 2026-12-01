@@ -278,7 +278,14 @@ builtin "Z.compare" ≔ Z.{|≐|};
 builtin "Quot" ≔ Quotient.{|⫽|};
 
 // DepProd
-builtin "DProd" ≔ DepProd.dprod;
+builtin "@sigT" ≔ DepProd.DProd;
+builtin "@sigT" ≔ DepProd.dprod;
+builtin "@existT" ≔ DepProd.dpair;
+builtin "@sigT_ind" ≔ DepProd.ind_DProd;
+builtin "@projT1" ≔ DepProd.{|proj₁|};
+builtin "@projT2" ≔ DepProd.{|proj₂|};
+builtin "@transport" ≔ DepProd.transport;
+builtin "@eq_dpair" ≔ DepProd.eq_dpair;
 
 // Subset
 builtin "@sig" ≔ Subset.Subset;

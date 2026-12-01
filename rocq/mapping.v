@@ -580,3 +580,17 @@ Fixpoint nquant (q : forall a : Type', (a -> Prop) -> Prop) n (ts : VSet n)
 
 Definition nall n := nquant (fun a => @all a) n.
 Definition nex n := nquant (fun a => @ex a) n.
+
+(* DepProd *)
+
+Definition sigT' (A : Type') (P : A -> Type') :=
+  {| type := sigT P; el := existT P (el A) (el (P (el A))) |}.
+Canonical sigT'.
+
+Definition transport {A : Type'} (P : A -> Type') {x y : A} (h : x = y)
+  : P x -> P y :=
+  match h in _ = z return P x -> P z with eq_refl => fun u => u end.
+
+Lemma eq_dpair {A : Type'} {P : A -> Type'} (x y : A) (u : P x) (v : P y)
+  (h : x = y) : transport P h u = v -> existT P x u = existT P y v.
+Proof. destruct h. intro e. rewrite <- e. reflexivity. Qed.

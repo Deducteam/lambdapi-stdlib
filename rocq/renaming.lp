@@ -211,8 +211,6 @@ builtin "ore" ≔ {|orₑ|};
 builtin "oriP1" ≔ {|orᵢ₁|};
 builtin "oriP2" ≔ {|orᵢ₂|};
 builtin "mul_pos" ≔ {|*_pos|};
-builtin "projP1" ≔ {|proj₁|};
-builtin "projP2" ≔ {|proj₂|};
 builtin "refleqtop" ≔ {|refl=⊤|};
 builtin "mul_reg_r" ≔ {|*_reg_r|};
 builtin "sneqP0" ≔ {|s≠0|};
