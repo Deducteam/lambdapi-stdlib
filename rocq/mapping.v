@@ -1,5 +1,7 @@
 From Stdlib Require Export Classical_Prop ClassicalEpsilon Bool Arith List PArith ZArith.
 From Stdlib Require Import Lia.
+(* Not imported because it would hide functions on lists like length. *)
+From Stdlib Require String.
 
 (* Prop *)
 
@@ -141,6 +143,13 @@ Definition sum_case {A B C : Type'} (s : sum A B) (f : A -> C) (g : B -> C) :=
 
 Definition is_inl {A B : Type'} (s : sum A B) :=
   match s with inl _ => True | inr _ => False end.
+
+(* String *)
+
+Definition string' :=
+  {| type := Stdlib.Strings.String.string;
+     el := Stdlib.Strings.String.EmptyString |}.
+Canonical string'.
 
 (* Epsilon *)
 

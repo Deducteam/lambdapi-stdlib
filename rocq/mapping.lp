@@ -45,6 +45,10 @@ builtin "@sum_ind" ≔ Coprod.ind_Sum;
 builtin "@sum_case" ≔ Coprod.sum_case;
 builtin "@is_inl" ≔ Coprod.is_inl;
 
+// String
+builtin "Stdlib.Strings.String.string" ≔ String.String;
+builtin "Stdlib.Strings.String.string" ≔ String.string;
+
 // FOL
 builtin "@all" ≔ FOL.{|∀|};
 builtin "@ex" ≔ FOL.{|∃|};
