@@ -497,3 +497,24 @@ Lemma propExt (p q : Prop) : (p -> q) -> (q -> p) -> p = q.
 Proof.
   intros pq qp. apply propositional_extensionality. split; assumption.
 Qed.
+
+(* Conj *)
+
+Fixpoint conj_list (l : list Prop) : Prop :=
+  match l with
+  | nil => True
+  | p :: nil => p
+  | p :: l => p /\ conj_list l
+  end.
+
+(* Disj *)
+
+Fixpoint disj_list (l : list Prop) : Prop :=
+  match l with
+  | nil => False
+  | p :: nil => p
+  | p :: l => p \/ disj_list l
+  end.
+
+Definition preserves_contents (f : list nat) (l : list Prop) : bool :=
+  incl Nat.eqb (indexes l) f.

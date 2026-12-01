@@ -296,3 +296,10 @@ builtin "propExt" ≔ PropExt.propExt;
 
 // FunExt
 builtin "@functional_extensionality" ≔ FunExt.funExt;
+
+// Conj
+builtin "conj_list" ≔ Conj.conj;
+
+// Disj
+builtin "disj_list" ≔ Disj.disj;
+builtin "preserves_contents" ≔ Disj.preserves_contents;
