@@ -12,9 +12,14 @@ reason). Since the Lambdapi Stdlib library uses implicit arguments and
 tactics, we need to elaborate terms and proofs first to be able to
 translate them. We therefore proceed as follows:
 
-1) we remove the "opaque" keywords (for the proofs to be kept in signatures),
-2) we translate the obtained lp files to fully elaborated dk files using the lambdapi command `export -o dk`,
-3) we translate dk files to rocq files using the Lambdapi command `export -o raw_rocq`.
+1) we remove the "opaque" keywords (for the proofs to be kept in
+signatures),
+
+2) we translate the obtained lp files to fully elaborated dk files
+using the lambdapi command `export -o dk`,
+
+3) we translate dk files to rocq files using the Lambdapi command
+`export -o raw_rocq`.
 
 These intermediate steps could be removed in the future by having
 Lambdapi directly translate lp files to rocq after elaboration.
@@ -22,7 +27,8 @@ Lambdapi directly translate lp files to rocq after elaboration.
 In the translation from Lambdapi to Dedukti, Lambdapi identifiers that
 are invalid in Dedukti get enclosed between `{|` and `|}`.
 
-The translation of Dedukti files to Rocq files is done with the help of the following files:
+The translation of Dedukti files to Rocq files is done with the help
+of the following files:
 
 - `encoding.lp`: describing the symbols used to encode higher-order logic,
 
@@ -46,7 +52,17 @@ How to add more mappings?
 Symbols that are not mapped to something in `mapping.lp`, are
 translated as Rocq `Axiom`'s. To remove such an axiom, you need to map
 it in `mapping.lp` to a symbol already defined in Rocq Corelib or
-Stdlib, or to define it in `mapping.v`. To this end, copy the
-generated `Axiom` declaration in `mapping.v`, replace `Axiom` by
-`Definition`, `Fixpoint` or `Lemma`, and give it a definition or
-proof, without using any additional axiom.
+Stdlib having the same computational behavior, or to define it in
+`mapping.v`. To this end, copy the generated `Axiom` declaration in
+`mapping.v`, replace `Axiom` by `Definition`, `Fixpoint` or `Lemma`,
+and give it a definition or proof, without using any additional axiom.
+
+You can ask an LLM to do that with the following example prompt:
+
+```
+Update mapping.lp and mapping.v so as to remove as much Axiom's as possible
+in generated v files by mapping them to types and functions (with the same
+computational behavior) already defined in Rocq Corelib or Stdlib, or by
+giving them a Rocq idiomatic definition (with the same computational behavior)
+in mapping.v.
+```
