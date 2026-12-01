@@ -287,3 +287,6 @@ builtin "@sig_ind" ≔ Subset.ind_Subset;
 builtin "@subset" ≔ Subset.subset;
 builtin "@proj1_sig" ≔ Subset.elt;
 builtin "@proj2_sig" ≔ Subset.prf;
+
+// PropExt
+builtin "propExt" ≔ PropExt.propExt;

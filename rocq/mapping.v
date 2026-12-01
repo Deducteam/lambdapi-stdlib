@@ -1,5 +1,5 @@
 From Stdlib Require Export Classical_Prop ClassicalEpsilon Bool Arith List PArith ZArith.
-From Stdlib Require Import Lia.
+From Stdlib Require Import Lia PropExtensionality.
 (* Not imported because it would hide functions on lists like length. *)
 From Stdlib Require String.
 
@@ -483,4 +483,11 @@ Proof.
   induction n as [|n IHn]; intros [|x [|y l]]; try reflexivity.
   cbn [mergesort_aux]. cbv zeta.
   rewrite count_merge, !IHn. apply count_split.
+Qed.
+
+(* PropExt *)
+
+Lemma propExt (p q : Prop) : (p -> q) -> (q -> p) -> p = q.
+Proof.
+  intros pq qp. apply propositional_extensionality. split; assumption.
 Qed.
