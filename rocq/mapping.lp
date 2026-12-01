@@ -27,6 +27,7 @@ builtin "el" ≔ Sets.el;
 builtin "prod" ≔ Prod.Prod;
 builtin "prod" ≔ Prod.{|×|};
 builtin "@pair" ≔ Prod.{|‚|};
+builtin "@prod_ind" ≔ Prod.ind_Prod;
 builtin "@fst" ≔ Prod.{|₁|};
 builtin "@snd" ≔ Prod.{|₂|};
 
