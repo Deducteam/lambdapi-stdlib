@@ -275,7 +275,16 @@ builtin "power" ≔ Z.{|^|};
 builtin "Z.compare" ≔ Z.{|≐|};
 
 // Quotient
+builtin "Quot" ≔ Quotient.Quot;
 builtin "Quot" ≔ Quotient.{|⫽|};
+builtin "Quot_cl" ≔ Quotient.cl;
+builtin "Quot_ind" ≔ Quotient.ind_Quot;
+builtin "Quot_sound" ≔ Quotient.sound;
+builtin "Quot_lift" ≔ Quotient.lift;
+builtin "Quot_lift2" ≔ Quotient.lift2;
+
+// QuotientExample
+builtin "int_add_com" ≔ QuotientExample.{|+_com|};
 
 // DepProd
 builtin "@sigT" ≔ DepProd.DProd;
