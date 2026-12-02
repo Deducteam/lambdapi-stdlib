@@ -12,7 +12,7 @@
 # These intermediate steps could be removed in the future by allowing
 # the translation of lp files to rocq after elaboration.
 
-MAKEFLAGS += -r -k -j$(shell nproc || sysctl -n hw.ncpu 2>/dev/null)
+MAKEFLAGS += -r -k -j$(shell nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null || echo 1)
 
 .PREFIX:
 
@@ -104,7 +104,7 @@ renaming.lp: renaming renaming.sed /tmp/invalid-names
 
 # sort -u does not work properly with Unicode characters on MacOS!
 /tmp/invalid-names: $(DKFILES:%.dk=/tmp/%.dk-invalid-names)
-	@LC_ALL=C.UTF-8 cat $^ | sort | sed '$$!N; /^\(.*\)\n\1$$/!P; D' > $@
+	@cat $^ | LC_ALL=C.UTF-8 sort | sed '$$!N; /^\(.*\)\n\1$$/!P; D' > $@
 
 EXPORT := lambdapi export -w -v 0 -o stt_rocq --encoding encoding.lp --mapping mapping.lp
 
