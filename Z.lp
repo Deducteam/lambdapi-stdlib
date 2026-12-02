@@ -874,7 +874,7 @@ end;
 
 // Directional comparison operators
 
-symbol ≤ x y ≔ ¬ (istrue(isGt(x ≐ y)));
+symbol ≤ x y ≔ isfalse(isGt(x ≐ y));
 notation ≤ infix 10;
 
 symbol < x y ≔ istrue(isLt(x ≐ y));
@@ -889,10 +889,10 @@ notation > infix 10;
 opaque symbol <_≤ x y : π (x < y ⇒ x ≤ y) ≔
 begin
   assume x y;
-  refine ind_Comp (λ u, istrue(isLt u) ⇒ istrue(isGt u) ⇒ ⊥) _ _ _ (x ≐ y)
-   { refine (λ x _, x) }
-   { refine (λ _ y, y) }
-   { refine (λ x _, x) }
+  refine ind_Comp (λ u, istrue(isLt u) ⇒ isfalse(isGt u)) _ _ _ (x ≐ y)
+   { refine (λ _, ⊤ᵢ) }
+   { refine (λ x,x) }
+   { refine (λ x,x) }
 end;
 
 opaque symbol <_¬_≤ x y : π (x < y ⇒ ¬ (y ≤ x)) ≔
@@ -905,7 +905,8 @@ begin
   { assume Hbot Hbotbot; refine Hbot }
   { assume H H2; refine H2 H }
   { assume Hbot Hbotbot; refine Hbot };
-  assume H1; refine (e H1);
+  assume H1 H2;
+  refine (e H1 (isfalse_not_istrue _ H2));
 end;
 
 opaque symbol <_¬_≥ x y : π (x < y ⇒ ¬ (x ≥ y)) ≔
@@ -925,11 +926,11 @@ end;
 opaque symbol ≤_compat_add x y a : π (x ≤ y ⇒ x + a ≤ y + a) ≔
 begin
   assume x y a; simplify;
-  assume H; refine fold_⇒ _; rewrite ≐_sub;
-  simplify; refine fold_⇒ _; rewrite +_assoc;
+  assume H; rewrite ≐_sub;
+  rewrite +_assoc;
   rewrite .[y + a] +_com; rewrite distr_—_+;
   rewrite left +_assoc a (— a) (— y); rewrite -_same;
-  rewrite left +_assoc x Z0 (— y); simplify; refine fold_⇒ _;
+  rewrite left +_assoc x Z0 (— y);
   rewrite +Z0; rewrite left ≐_sub x y; refine H;
 end;
 
@@ -949,9 +950,9 @@ begin
    { assume x;
      induction
       { assume h1 h2; refine h1 }
-      { assume y h h' i; refine i }
-      { assume y h f i; refine f ⊤ᵢ } }
-  { assume x y f h i; refine f ⊤ᵢ }
+      { assume y h h'; refine ⊤ᵢ }
+      { assume y h f; refine ⊥ₑ f } }
+   { assume x y f h; refine ⊥ₑ f }
 end;
 
 opaque symbol <_compat_≤ x y : π (Z0 < x ⇒ Z0 ≤ y ⇒ Z0 < x + y) ≔
@@ -962,13 +963,13 @@ begin
      induction
       { assume h1 h2; refine ⊤ᵢ }
       { assume y h h'; refine ⊤ᵢ }
-      { simplify; assume y h f; apply ⊥ₑ; refine f ⊤ᵢ } }
+      { simplify; assume y h f; refine ⊥ₑ f } }
   { assume x; assume y f h; apply ⊥ₑ; refine f }
 end;
 
 opaque symbol ≤_refl x : π (x ≤ x) ≔
 begin
-  assume x; refine ≤_compat_add Z0 Z0 x _; refine (λ x, x);
+  assume x; refine ≤_compat_add Z0 Z0 x _; refine ⊤ᵢ;
 end;
 
 opaque symbol ≥_refl x : π (x ≥ x) ≔
@@ -1002,7 +1003,7 @@ begin
   simplify;
   assume contra;
   apply contra;
-  refine (λ x, x);
+  refine ⊤ᵢ;
 end;
 
 opaque symbol =_≤ x y : π (x = y ⇒ x ≤ y) ≔
@@ -1019,14 +1020,21 @@ end;
 
 opaque symbol ≤_antisym x y : π (x ≤ y ⇒ y ≤ x ⇒ x = y) ≔
 begin
-  assume x y;
-  have e : π (¬ (istrue(isGt (x ≐ y))) ⇒ ¬ (istrue(isGt (y ≐ x))) ⇒ x = y)
-  { rewrite ≐_com } ;
-  refine ind_Comp (λ c, (y ≐ x) = c ⇒ ¬ (istrue(isGt (opp c))) ⇒ ¬ (istrue(isGt c)) ⇒ x = y) _ _ _ (y ≐ x) _
-   { assume H h1 h2; symmetry; refine ≐_decides y x H }
-   { assume h1 f h2; apply ⊥ₑ; refine f ⊤ᵢ }
-   { assume h1 h2 f; apply ⊥ₑ; refine f ⊤ᵢ }
-   { reflexivity; refine e }
+  assume x y h1 h2;
+  refine ≐_decides x y _;
+  have h3: π (isfalse (isLt (x ≐ y))) {
+    rewrite ≐_com x y;
+    rewrite isLt_opp;
+    refine h2;
+  };
+  have e : π (isfalse(isGt (x ≐ y)) ⇒ isfalse(isLt (x ≐ y)) ⇒ x ≐ y = Eq) {
+    refine ind_Comp (λ c, (x ≐ y) = c ⇒ isfalse(isGt c) ⇒ isfalse(isLt c) ⇒ x ≐ y = Eq) _ _ _ (x ≐ y) _ 
+      { refine (λ h _ _, h) }
+      { refine (λ _ _ h, ⊥ₑ h) }
+      { refine (λ _ h _, ⊥ₑ h) }
+      { reflexivity };
+  };
+  refine e h1 h3;
 end;
 
 // Transitivity theorems
@@ -1074,6 +1082,21 @@ begin
   refine <_compat_add Z0 (z - x) x;
 end;
 
+// derived compatibility 
+
+opaque symbol ≤_compat_add2 (x1 y1 x2 y2: ℤ): 
+  π (x1 ≤ y1) → π (x2 ≤ y2) → π (x1 + x2 ≤ y1 + y2) ≔
+begin
+  assume x1 y1 x2 y2 h1 h2;
+  have H1 : π (x1 + x2 ≤ x2 + y1) {
+    rewrite (+_com x2 y1);
+    refine ≤_compat_add x1 y1 x2 h1;
+  };
+  refine ≤_trans (x1 + x2) (x2 + y1) (y1 + y2) H1 _;
+  rewrite (+_com y1 y2);
+  refine ≤_compat_add x2 y2 y1 h2;
+end;
+
 // Relating the directional comparison operators
 
 opaque symbol ≥_≤ x y : π (x ≥ y ⇔ y ≤ x) ≔
@@ -1086,14 +1109,20 @@ begin
       { refine (λ x, x) }
       { assume H1 H2; refine H1 H2 }
       { refine (λ x, x) } };
-    refine e }
+    assume h;
+    refine not_istrue_isfalse _ (e h);
+    }
   { have e : π (¬ (istrue (isGt (y ≐ x))) ⇒ ¬ (istrue (isLt (x ≐ y))))
     { rewrite ≐_com y x;
       refine ind_Comp (λ c, ¬ (istrue (isGt (opp c))) ⇒ ¬ (istrue (isLt c))) _ _ _ (x ≐ y)
       { refine (λ x, x) }
       { assume H1 H2; refine H1 H2 }
       { refine (λ x, x) } };
-    refine e };
+    simplify;
+    assume h1 h2;
+    refine (e _ h2);
+    refine isfalse_not_istrue _ h1;
+    };
 end;
 
 opaque symbol <_> x y : π (x < y ⇔ y > x) ≔
@@ -1106,22 +1135,30 @@ begin
       { assume contra; apply ⊥ₑ contra }
       { assume contra; apply ⊥ₑ contra }
       { assume islt ngt; refine ngt islt } };
-    refine e }
+    assume h1 h2;
+    refine e h1 _;
+    refine isfalse_not_istrue _ h2;
+    }
   { have e : π (¬ ¬ istrue (isGt (y ≐ x)) ⇒ istrue (isLt (x ≐ y)))
     { rewrite ≐_com;
       refine ind_Comp (λ c, ¬ (¬ (istrue (isGt (opp c)))) ⇒ istrue (isLt c)) _ _ _ (x ≐ y)
       { assume H; refine H (λ x, x) }
       { assume H; apply ⊤ᵢ }
       { assume H; refine H (λ x, x) } };
-    refine e }
+    assume h1;
+    refine e _;
+    assume h2;
+    refine h1 _;
+    refine not_istrue_isfalse _ h2;
+     }
 end;
 
 opaque symbol >_≥ x y : π (x > y ⇒ x ≥ y) ≔
 begin
   assume x y;
-  refine ind_Comp (λ c, ¬ (¬ (istrue (isGt c))) ⇒ ¬ istrue (isLt c)) _ _ _ (x ≐ y)
+  refine ind_Comp (λ c, ¬ isfalse (isGt c) ⇒ ¬ istrue (isLt c)) _ _ _ (x ≐ y)
   { assume H; refine (λ x, x) }
-  { assume H H2; refine H (λ x, x) }
+  { assume H H2; refine H ⊤ᵢ }
   { assume H; refine (λ x, x) }
 end;
 
@@ -1129,8 +1166,8 @@ opaque symbol ¬_≥_< x y : π (¬ (x ≥ y) ⇒ x < y) ≔
 begin
   assume x y;
   simplify;
-  have e : π (¬ ¬ (istrue (isLt (x ≐ y))) ⇒ istrue (isLt (x ≐ y)))
-  { refine ind_Comp (λ c, ¬ ¬ (istrue (isLt c)) ⇒ istrue (isLt c)) _ _ _ (x ≐ y)
+  have e : π (¬ ¬ istrue (isLt (x ≐ y)) ⇒ istrue (isLt (x ≐ y)))
+  { refine ind_Comp (λ c, ¬ ¬ istrue (isLt c) ⇒ istrue (isLt c)) _ _ _ (x ≐ y)
     { assume H; refine H (λ x, x) }
     { assume H; apply ⊤ᵢ }
     { assume H; refine H (λ x, x) } };
@@ -1146,18 +1183,19 @@ end;
 
 opaque symbol ≤_opp x y : π (x ≥ y ⇔ (— x ≤ — y)) ≔
 begin
+simplify;
+
   assume x y;
-  simplify;
   rewrite ≐_opp x y;
   apply ∧ᵢ
-  { refine ind_Comp (λ c, (istrue (isLt c) ⇒ ⊥) ⇒ (istrue (isGt (opp c)) ⇒ ⊥)) _ _ _ (x ≐ y)
-    { assume H; refine H }
-    { assume H1 H2; refine H1 H2 }
-    { assume H; refine H } }
-  { refine ind_Comp (λ c, (istrue (isGt (opp c)) ⇒ ⊥) ⇒ (istrue (isLt c) ⇒ ⊥)) _ _ _ (x ≐ y)
-    { assume H; refine H }
-    { assume H1 H2; refine H1 H2 }
-    { assume H; refine H } }
+  { refine ind_Comp (λ c, (istrue (isLt c) ⇒ ⊥) ⇒ isfalse (isGt (opp c)) ) _ _ _ (x ≐ y)
+    { assume H; refine ⊤ᵢ; }
+    { assume H; refine H ⊤ᵢ; }
+    { assume H; refine ⊤ᵢ } }
+  {  refine ind_Comp (λ c, isfalse (isGt (opp c)) ⇒ (istrue (isLt c)) ⇒ ⊥) _ _ _ (x ≐ y)
+    { assume H1 H2; refine ⊥ₑ H2; }
+    { assume H1 H2; refine H1 }
+    { assume H1 H2; refine H2 } }
 end;
 
 opaque symbol <_opp x y : π (x > y ⇔ (— x < — y)) ≔
@@ -1166,14 +1204,15 @@ begin
   simplify;
   rewrite ≐_opp x y;
   apply ∧ᵢ
-  { refine ind_Comp (λ c, ((istrue (isGt c) ⇒ ⊥) ⇒ ⊥) ⇒ istrue (isLt (opp c))) _ _ _ (x ≐ y)
-    { assume H; refine H (λ x, x) }
-    { assume H; refine H (λ x, x) }
-    { assume H; apply ⊤ᵢ } }
-  { refine ind_Comp (λ c, istrue (isLt (opp c)) ⇒ ((istrue (isGt c) ⇒ ⊥) ⇒ ⊥)) _ _ _ (x ≐ y)
-    { assume contra H; apply contra }
-    { assume contra H; apply contra }
-    { assume Hislt Hngt; refine Hngt Hislt } }
+  { refine ind_Comp (λ c, (isfalse (isGt c) ⇒ ⊥) ⇒ istrue (isLt (opp c))) _ _ _ (x ≐ y)
+    { assume H; refine ⊥ₑ _; }
+    { refine H ⊤ᵢ; }
+    { assume H; refine ⊥ₑ (H ⊤ᵢ); } }
+  {assume H; refine ⊤ᵢ;};
+  refine ind_Comp (λ c, istrue (isLt (opp c)) ⇒ isfalse (isGt c) ⇒ ⊥) _ _ _ (x ≐ y)
+    { assume H; refine ⊥ₑ H; }
+    { assume H1 H2; refine H1 }
+    { assume Hislt Hngt; refine Hngt }
 end;
 
 // Comparison with the successor
@@ -1195,6 +1234,30 @@ begin
   refine <_¬_≥ t (s + Zpos H) _;
   refine <_trans_2 t s (s + Zpos H) Ht≤s _;
   refine <_add_Zpos s H
+end;
+
+symbol ¬_≥_succ_≤ t s : π (¬ (t ≥ s + Zpos H) ⇒ t ≤ s);
+
+opaque symbol succ_<_≤ s t: π (s < t ⇒ s + 1 ≤ t) ≔
+begin
+  assume s t h;
+  refine ¬_≥_succ_≤ (s + 1) t _;
+  assume h1;
+  have h2: π ((t + _1) ≤ (s + _1)) {
+    refine ∧ₑ₁ (≥_≤ (s + 1) (t + 1)) h1;
+  };
+  have h3: π ((t + 1) + (— 1) ≤ (s + 1) + (— 1)) {
+    refine ≤_compat_add (t + 1) (s + 1) (— 1) h2;
+  };
+  have h4: π (t ≤ s) {
+    rewrite left (simpl_right t 1);
+    rewrite left (simpl_right s 1);
+    refine h3;
+  };
+  have h5: π (t < t) {
+    refine <_trans_2 t s t h4 h;
+  };
+  refine <_irrefl t h5;
 end;
 
 // Comparison of a difference with 0
@@ -1240,6 +1303,35 @@ begin
   refine H3
 end;
 
+opaque symbol sub_≥_≤ s t : π (s - t ≥ 0 ⇒ t - s ≤ 0) ≔
+begin
+  assume s t h;
+  have h1: π (s ≥ t) { refine sub_≥ s t h};
+  have h2: π (t ≤ s) { refine ∧ₑ₁ (≥_≤ s t) h1 };
+  rewrite left (-_same s);
+  refine ≤_compat_add t s (— s) h2;
+end;
+
+opaque symbol sub_≤_≥ s t : π (s - t ≤ 0 ⇒ t - s ≥ 0) ≔
+begin
+  assume s t h;
+  have h1: π (s ≤ t) {
+    rewrite left (simpl_inv_right s t);
+    refine ≤_compat_add (s - t) 0 t h;
+  };
+  rewrite left (-_same s);
+  refine ∧ₑ₂ (≥_≤ (t + (— s)) (s + (— s))) _;
+  refine ≤_compat_add s t (— s) h1;
+end;
+
+opaque symbol ≤_sub_≤ (x y: ℤ): π (x ≤ y) → π (x - y ≤ 0) ≔
+begin
+  assume x y h;
+  refine sub_≥_≤ y x _;
+  refine ≥_sub y x _;
+  refine ∧ₑ₂ (≥_≤ y x) h;
+end;
+
 // Compatibility of comparison with the multiplication
 
 opaque symbol <_compat_mul x y r : π (x < y ⇔ x * Zpos r < y * Zpos r) ≔
@@ -1258,6 +1350,23 @@ end;
 opaque symbol ≤_compat_mul x y r : π (x ≤ y ⇔ x * Zpos r ≤ y * Zpos r) ≔
 begin
   assume x y r; simplify; rewrite ≐_compat_mul x y r; refine ⇔_refl
+end;
+
+opaque symbol ≤_compat_mul_pos x y k : π (0 ≤ k ⇒ x ≤ y ⇒ x * k ≤ y * k) ≔
+begin
+  assume x y;
+  induction
+    { assume h1 h2; refine ⊤ᵢ }
+    { assume p h1 h2; refine ∧ₑ₁ (≤_compat_mul x y p) h2; }
+    { assume h1 h2; refine ⊥ₑ h2};
+end;
+
+opaque symbol ≤_compat_mul_pos_swap x y k : π (0 ≤ k ⇒ x ≤ y ⇒ k * x ≤ k * y) ≔
+begin
+  assume x y k h1 h2;
+  rewrite *_com k x;
+  rewrite *_com k y;
+  refine ≤_compat_mul_pos x y k h1 h2;
 end;
 
 opaque symbol >_compat_mul x y r : π (x > y ⇔ x * Zpos r > y * Zpos r) ≔
