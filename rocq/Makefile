@@ -102,8 +102,9 @@ clean-dko:
 renaming.lp: renaming renaming.sed /tmp/invalid-names
 	./renaming < /tmp/invalid-names > $@
 
+# sort -u does not work properly with Unicode characters on MacOS!
 /tmp/invalid-names: $(DKFILES:%.dk=/tmp/%.dk-invalid-names)
-	@cat $^ | sort -u > $@
+	@cat $^ | sort | sed '$$!N; /^\(.*\)\n\1$$/!P; D' > $@
 
 EXPORT := lambdapi export -w -v 0 -o stt_rocq --encoding encoding.lp --mapping mapping.lp
 
