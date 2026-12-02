@@ -1328,6 +1328,23 @@ begin
   assume x y r; simplify; rewrite ≐_compat_mul x y r; refine ⇔_refl
 end;
 
+opaque symbol ≤_compat_mul_pos x y k : π (0 ≤ k ⇒ x ≤ y ⇒ x * k ≤ y * k) ≔
+begin
+  assume x y;
+  induction
+    { assume h1 h2; refine ⊤ᵢ }
+    { assume p h1 h2; refine ∧ₑ₁ (≤_compat_mul x y p) h2; }
+    { assume h1 h2; refine ⊥ₑ h2};
+end;
+
+opaque symbol ≤_compat_mul_pos_swap x y k : π (0 ≤ k ⇒ x ≤ y ⇒ k * x ≤ k * y) ≔
+begin
+  assume x y k h1 h2;
+  rewrite *_com k x;
+  rewrite *_com k y;
+  refine ≤_compat_mul_pos x y k h1 h2;
+end;
+
 opaque symbol >_compat_mul x y r : π (x > y ⇔ x * Zpos r > y * Zpos r) ≔
 begin
   assume x y r; simplify; rewrite ≐_compat_mul x y r; refine ⇔_refl
