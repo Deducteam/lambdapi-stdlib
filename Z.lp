@@ -1082,6 +1082,21 @@ begin
   refine <_compat_add Z0 (z - x) x;
 end;
 
+// derived compatibility 
+
+opaque symbol ≤_compat_add2 (x1 y1 x2 y2: ℤ): 
+  π (x1 ≤ y1) → π (x2 ≤ y2) → π (x1 + x2 ≤ y1 + y2) ≔
+begin
+  assume x1 y1 x2 y2 h1 h2;
+  have H1 : π (x1 + x2 ≤ x2 + y1) {
+    rewrite (+_com x2 y1);
+    refine ≤_compat_add x1 y1 x2 h1;
+  };
+  refine ≤_trans (x1 + x2) (x2 + y1) (y1 + y2) H1 _;
+  rewrite (+_com y1 y2);
+  refine ≤_compat_add x2 y2 y1 h2;
+end;
+
 // Relating the directional comparison operators
 
 opaque symbol ≥_≤ x y : π (x ≥ y ⇔ y ≤ x) ≔
@@ -1262,6 +1277,35 @@ begin
   have H2 : π (0 + s < (t - s) + s) { refine <_compat_add 0 (t - s) s e };
   have H3 : π (0 + s < t) { rewrite left simpl_inv_right t s; refine H2 };
   refine H3
+end;
+
+opaque symbol sub_≥_≤ s t : π (s - t ≥ 0 ⇒ t - s ≤ 0) ≔
+begin
+  assume s t h;
+  have h1: π (s ≥ t) { refine sub_≥ s t h};
+  have h2: π (t ≤ s) { refine ∧ₑ₁ (≥_≤ s t) h1 };
+  rewrite left (-_same s);
+  refine ≤_compat_add t s (— s) h2;
+end;
+
+opaque symbol sub_≤_≥ s t : π (s - t ≤ 0 ⇒ t - s ≥ 0) ≔
+begin
+  assume s t h;
+  have h1: π (s ≤ t) {
+    rewrite left (simpl_inv_right s t);
+    refine ≤_compat_add (s - t) 0 t h;
+  };
+  rewrite left (-_same s);
+  refine ∧ₑ₂ (≥_≤ (t + (— s)) (s + (— s))) _;
+  refine ≤_compat_add s t (— s) h1;
+end;
+
+opaque symbol ≤_sub_≤ (x y: ℤ): π (x ≤ y) → π (x - y ≤ 0) ≔
+begin
+  assume x y h;
+  refine sub_≥_≤ y x _;
+  refine ≥_sub y x _;
+  refine ∧ₑ₂ (≥_≤ y x) h;
 end;
 
 // Compatibility of comparison with the multiplication
