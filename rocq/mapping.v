@@ -543,6 +543,8 @@ Fixpoint nfun n (ts : VSet n) (b : Type') : Type' :=
   | Stdlib.Vectors.VectorDef.cons _ t n ts => arrow t (nfun n ts b)
   end.
 
+Definition Endo n (a : Type') : Type := nfun n (vcst n a) a.
+
 Fixpoint nlift (a b : Type') n (ts : VSet n) (op : a -> b)
   : nfun n ts a -> nfun n ts b :=
   match ts with

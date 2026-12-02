@@ -326,6 +326,7 @@ builtin "VSet_ind" ≔ NaryFun.ind_VSet;
 builtin "vtl" ≔ NaryFun.tl;
 builtin "vcst" ≔ NaryFun.vcst;
 builtin "nfun" ≔ NaryFun.fun;
+builtin "Endo" ≔ NaryFun.Endo;
 builtin "nlift" ≔ NaryFun.lift;
 builtin "nlift2" ≔ NaryFun.lift2;
 builtin "ncong" ≔ NaryFun.cong;
