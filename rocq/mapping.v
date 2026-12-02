@@ -9,6 +9,7 @@ From Stdlib Require String.
 
 Definition imp (p q : Prop) : Prop := p -> q.
 
+(* Not mapped to or_ind because its arguments are in a different order. *)
 Lemma or_elim (P Q R: Prop): P \/ Q -> (P -> R) -> (Q -> R) -> R.
 Proof. intros [h|h] pr qr; auto. Qed.
 
@@ -20,6 +21,7 @@ Record Type' := { type :> Type; el : type }.
 
 Definition all {a : Type'} (P: a -> Prop) : Prop := forall x:a, P x.
 
+(* Not mapped to ex_ind because its arguments are in a different order. *)
 Lemma ex_elim {A: Type'} {P: A -> Prop} (h: @ex A (fun x : A => P x)) (Q: Prop)
   (i: forall x:A, (P x) -> Q): Q.
 Proof. destruct h. exact (i x H). Qed.
@@ -34,6 +36,7 @@ Definition arrow (A B: Type'): Type' := arrowd A (fun _ => B).
 
 (* Eq *)
 
+(* Not mapped to eq_ind_r because its arguments are in a different order. *)
 Lemma ind_eq : forall {a : Type'} {x y : a}, (x = y) -> forall p, (p y) -> p x.
 Proof. intros a x y e p py. rewrite e. exact py. Qed.
 
@@ -44,6 +47,7 @@ Definition neq {a : Type'} (x y : a) := ~ (x = y).
 Definition bool' := {| type := bool ; el := true|}.
 Canonical bool'.
 
+(* Not mapped to bool_rect because its arguments are in a different order. *)
 Definition if' (b : bool) {a : Type'} (e1 : a) (e2 : a) := if b then e1 else e2.
 
 (* Comp *)
@@ -57,6 +61,8 @@ Definition isGt (c : comparison) := match c with Gt => true | _ => false end.
 Definition isLe (c : comparison) := match c with Gt => false | _ => true end.
 Definition isGe (c : comparison) := match c with Lt => false | _ => true end.
 
+(* Not mapped to comparison_rect because its arguments are in a different
+   order. *)
 Definition case_Comp (A : Type') (c : comparison') (x y z : A) :=
   match c with Eq => x | Lt => y | Gt => z end.
 
@@ -67,6 +73,7 @@ Canonical nat'.
 
 Definition is0 n := match n with 0 => true | _ => false end.
 
+(* Not mapped to leb because its arguments are in a different order. *)
 Definition geb n m := leb m n.
 Definition gtb n m := leb (S m) n.
 
@@ -101,6 +108,8 @@ Fixpoint val p :=
   | xI q => S (2 * val q)
   end.
 
+(* Not mapped to Pos.compare_cont because its arguments are in a different
+   order. *)
 Definition compare_acc p c q := Pos.compare_cont c p q.
 
 (* Z *)
@@ -140,6 +149,7 @@ Canonical option'.
 Definition sum' (A B : Type') := {| type := sum A B; el := inl (el A) |}.
 Canonical sum'.
 
+(* Not mapped to sum_rect because its arguments are in a different order. *)
 Definition sum_case {A B C : Type'} (s : sum A B) (f : A -> C) (g : B -> C) :=
   match s with inl x => f x | inr y => g y end.
 
@@ -231,6 +241,8 @@ Implicit Types (x y : A) (l m : list A) (n : nat) (p : A -> bool).
 
 Definition isnil l := match l with nil => true | _ => false end.
 
+(* nseq, last and foldl are not mapped to repeat, List.last and fold_left
+   because their arguments are in a different order. *)
 Definition nseq n x := repeat x n.
 Definition ncons n x l := repeat x n ++ l.
 Definition rcons l x := l ++ x :: nil.
