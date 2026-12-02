@@ -1,4 +1,4 @@
-MAKEFLAGS += -r -k -j$(shell nproc)
+MAKEFLAGS += -r -k -j$(shell nproc || sysctl -n hw.ncpu 2>/dev/null)
 
 LPO_MK := lpo.mk
 

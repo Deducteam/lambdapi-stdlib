@@ -12,7 +12,7 @@
 # These intermediate steps could be removed in the future by allowing
 # the translation of lp files to rocq after elaboration.
 
-MAKEFLAGS += -r -k -j$(shell nproc)
+MAKEFLAGS += -r -k -j$(shell nproc || sysctl -n hw.ncpu 2>/dev/null)
 
 .PREFIX:
 
@@ -20,7 +20,7 @@ MAKEFLAGS += -r -k -j$(shell nproc)
 default:
 	$(MAKE) lp
 	$(MAKE) dk
-	#$(MAKE) INCLUDE_DKO_MK=1 dko
+	$(MAKE) INCLUDE_DKO_MK=1 dko
 	$(MAKE) v
 	$(MAKE) vo
 
@@ -80,7 +80,7 @@ clean-dk: clean-dko clean-v
 .PHONY: dko
 dko: $(DKFILES:%.dk=%.dko)
 
-DKCHECK := dk check -e
+DKCHECK := lambdapi check -v 0 -w #dk check -e
 
 %.dko: %.dk
 	$(DKCHECK) $<
