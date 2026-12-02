@@ -72,11 +72,11 @@ end;
 
 // Sign
 
-symbol sign : ℤ → ℤ;
+symbol sgn : ℤ → ℤ;
 
-rule sign Z0       ↪ Zpos H
-with sign (Zpos _) ↪ Zpos H
-with sign (Zneg _) ↪ Zneg H;
+rule sgn Z0       ↪ Z0
+with sgn (Zpos _) ↪ Zpos H
+with sgn (Zneg _) ↪ Zneg H;
 
 // Unary opposite
 

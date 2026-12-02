@@ -152,8 +152,6 @@ builtin "Nat.pred" ≔ Nat.{|∸1|};
 builtin "Nat.mul" ≔ Nat.{|*|};
 builtin "Nat.leb" ≔ Nat.{|≤|};
 builtin "Nat.ltb" ≔ Nat.{|<|};
-builtin "geb" ≔ Nat.{|≥|};
-builtin "gtb" ≔ Nat.{|>|};
 builtin "Nat.eqb" ≔ Nat.eqn;
 builtin "Nat.even" ≔ Nat.even;
 builtin "Nat.max" ≔ Nat.max;
@@ -273,6 +271,7 @@ builtin "Z.mul" ≔ Z.{|*|};
 builtin "power_pos" ≔ Z.power_pos;
 builtin "power" ≔ Z.{|^|};
 builtin "Z.compare" ≔ Z.{|≐|};
+builtin "Z.sgn" ≔ Z.sgn;
 
 // Quotient
 builtin "Quot" ≔ Quotient.Quot;
@@ -318,7 +317,6 @@ builtin "conj_list" ≔ Conj.conj;
 
 // Disj
 builtin "disj_list" ≔ Disj.disj;
-builtin "preserves_contents" ≔ Disj.preserves_contents;
 
 // NaryFun
 builtin "VSet" ≔ NaryFun.VSet;
@@ -328,7 +326,6 @@ builtin "VSet_ind" ≔ NaryFun.ind_VSet;
 builtin "vtl" ≔ NaryFun.tl;
 builtin "vcst" ≔ NaryFun.vcst;
 builtin "nfun" ≔ NaryFun.fun;
-builtin "Endo" ≔ NaryFun.Endo;
 builtin "nlift" ≔ NaryFun.lift;
 builtin "nlift2" ≔ NaryFun.lift2;
 builtin "ncong" ≔ NaryFun.cong;

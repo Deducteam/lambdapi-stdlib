@@ -73,10 +73,6 @@ Canonical nat'.
 
 Definition is0 n := match n with 0 => true | _ => false end.
 
-(* Not mapped to leb because its arguments are in a different order. *)
-Definition geb n m := leb m n.
-Definition gtb n m := leb (S m) n.
-
 (* Pos *)
 
 Definition positive' := {| type := positive; el := xH |}.
@@ -121,8 +117,11 @@ Definition isZ0 x := match x with Z0 => true | _ => false end.
 Definition isZpos x := match x with Zpos _ => true | _ => false end.
 Definition isZneg x := match x with Zneg _ => true | _ => false end.
 
-Definition sign x := match x with Zneg _ => Zneg xH | _ => Zpos xH end.
-
+(* power_pos is propositionally but not definitionally equal to Z.pow_pos,
+   which is defined with Pos.iter: Z.pow_pos x 1 reduces to Z.mul x 1 and not
+   to x, and Z.pow_pos x (xO p) does not reduce to the square of
+   Z.pow_pos x p. So, power cannot be mapped to Z.pow either, since
+   Z.pow x (Zpos p) reduces to Z.pow_pos x p. *)
 Fixpoint power_pos x p :=
   match p with
   | xH => x
@@ -248,7 +247,6 @@ Definition ncons n x l := repeat x n ++ l.
 Definition rcons l x := l ++ x :: nil.
 Definition indexes l := seq 0 (length l).
 Definition belast x l := removelast (x :: l).
-
 Definition last x l := List.last l x.
 
 (* nth x l n is propositionally but not definitionally equal to
@@ -529,9 +527,6 @@ Fixpoint disj_list (l : list Prop) : Prop :=
   | p :: l => p \/ disj_list l
   end.
 
-Definition preserves_contents (f : list nat) (l : list Prop) : bool :=
-  incl Nat.eqb (indexes l) f.
-
 (* NaryFun *)
 
 Definition VSet := Stdlib.Vectors.VectorDef.t Type'.
@@ -547,8 +542,6 @@ Fixpoint nfun n (ts : VSet n) (b : Type') : Type' :=
   | Stdlib.Vectors.VectorDef.nil _ => b
   | Stdlib.Vectors.VectorDef.cons _ t n ts => arrow t (nfun n ts b)
   end.
-
-Definition Endo n (a : Type') : Type := nfun n (vcst n a) a.
 
 Fixpoint nlift (a b : Type') n (ts : VSet n) (op : a -> b)
   : nfun n ts a -> nfun n ts b :=
@@ -590,8 +583,8 @@ Fixpoint nquant (q : forall a : Type', (a -> Prop) -> Prop) n (ts : VSet n)
     fun p => q t (fun x => nquant q n ts (p x))
   end.
 
-Definition nall n := nquant (fun a => @all a) n.
-Definition nex n := nquant (fun a => @ex a) n.
+Definition nall n := nquant (@all) n.
+Definition nex n := nquant (@ex) n.
 
 (* DepProd *)
 
