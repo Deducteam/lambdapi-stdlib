@@ -717,23 +717,17 @@ builtin "*" ≔ *;
 
 // Boolean ordering functions
 
-symbol ≤ : ℕ → ℕ → 𝔹; notation ≤ infix left 10;
+symbol ≤ : ℕ → ℕ → 𝔹; notation ≤ infix 10;
 
 rule _0 ≤ _ ↪ true
 with _ +1 ≤ _0 ↪ false
 with $x +1 ≤ $y +1 ↪ $x ≤ $y;
 
-symbol < : ℕ → ℕ → 𝔹; notation < infix 10;
+symbol < x y ≔ x +1 ≤ y; notation < infix 10;
 
-rule $x < $y ↪ $x +1 ≤ $y;
+symbol ≥ x y ≔ y ≤ x; notation ≥ infix 10;
 
-symbol ≥ : ℕ → ℕ → 𝔹; notation ≥ infix 10;
-
-rule $x ≥ $y ↪ $y ≤ $x;
-
-symbol > : ℕ → ℕ → 𝔹; notation > infix 10;
-
-rule $x > $y ↪ $y +1 ≤ $x;
+symbol > x y ≔ y +1 ≤ x; notation > infix 10;
 
 opaque symbol ≤0 x : π (istrue (x ≤ _0)) → π (x = _0) ≔
 begin
