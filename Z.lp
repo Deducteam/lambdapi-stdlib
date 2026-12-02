@@ -1236,6 +1236,30 @@ begin
   refine <_add_Zpos s H
 end;
 
+symbol ¬_≥_succ_≤ t s : π (¬ (t ≥ s + Zpos H) ⇒ t ≤ s);
+
+opaque symbol succ_<_≤ s t: π (s < t ⇒ s + 1 ≤ t) ≔
+begin
+  assume s t h;
+  refine ¬_≥_succ_≤ (s + 1) t _;
+  assume h1;
+  have h2: π ((t + _1) ≤ (s + _1)) {
+    refine ∧ₑ₁ (≥_≤ (s + 1) (t + 1)) h1;
+  };
+  have h3: π ((t + 1) + (— 1) ≤ (s + 1) + (— 1)) {
+    refine ≤_compat_add (t + 1) (s + 1) (— 1) h2;
+  };
+  have h4: π (t ≤ s) {
+    rewrite left (simpl_right t 1);
+    rewrite left (simpl_right s 1);
+    refine h3;
+  };
+  have h5: π (t < t) {
+    refine <_trans_2 t s t h4 h;
+  };
+  refine <_irrefl t h5;
+end;
+
 // Comparison of a difference with 0
 
 opaque symbol ≥_sub t s : π (t ≥ s ⇒ t - s ≥ 0) ≔
