@@ -22,8 +22,7 @@ $(LPO_MK): $(LP)
 
 .PHONY: clean
 clean:
-	-find . -name '*.lpo' -delete
-	-rm -f $(LPO_MK)
+	-rm -f $(LPO) $(LPO_MK)
 
 .PHONY: install
 install: lambdapi.pkg $(LP) $(LPO)
