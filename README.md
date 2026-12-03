@@ -66,8 +66,8 @@ Installation from the sources
 opam install .
 ```
 
-Translation to Rocq
--------------------
+Automatic translation to Rocq
+-----------------------------
 
 ```
 cd rocq

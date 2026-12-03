@@ -5,6 +5,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## Unrelease
 
+### Added
+- rocq/ sub-directory: automatic translation to Rocq
+
 ### Changed
 - PropExt: renamed a few lemmas, and removed a few equational lemmas that were instances of other lemmas (#89)
 - Z: definition of sign renamed into sgn (return 0 on 0), and changed the definitions of ≤, <, >, ≥ to something of the form (istrue _)
