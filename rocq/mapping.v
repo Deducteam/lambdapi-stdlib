@@ -545,7 +545,7 @@ Fixpoint nfun n (ts : VSet n) (b : Type') : Type' :=
 
 (* Necessary because Dedukti does not accept definition declarations
 of the form "injective f:A := a". Hence, export -o dk translates
-"injective symbol f:A ≔ a" to "injective f:A := a. [] f --> a. *)
+"injective symbol f:A ≔ a" to "injective f:A := a. [] f --> a". *)
 Definition Endo n (a : Type') : Type := nfun n (vcst n a) a.
 
 Fixpoint nlift (a b : Type') n (ts : VSet n) (op : a -> b)
