@@ -21,10 +21,10 @@ Standard library of [Lambdapi](https://github.com/Deducteam/lambdapi)
 - `Option`: option type
 - `Pos`: positive binary integers
 - `Prod`: Cartesian product
-- `PropExt`: propositional extensionality
 - `Prop`: propositional logic
-- `QuotientExample`: example of quotient type
+- `PropExt`: propositional extensionality
 - `Quotient`: quotient types
+- `QuotientExample`: example of quotient type
 - `Set`: type of type codes
 - `String`: builtin string type
 - `Subset`: subset types
@@ -65,3 +65,13 @@ Installation from the sources
 ```
 opam install .
 ```
+
+Automatic translation to Rocq
+-----------------------------
+
+```
+cd rocq
+make
+```
+
+See [rocq/README.md](https://github.com/Deducteam/lambdapi-stdlib/tree/rocq/rocq) for more details.

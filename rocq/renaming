@@ -1,0 +1,6 @@
+#!/bin/bash
+
+echo '// DO NOT EDIT. FILE AUTOMATICALLY GENERATED.'
+while IFS= read -r n; do
+    echo "builtin \"$(echo "$n" | sed -f $0.sed -e 's/\([0-9]\)/P\1/')\" ≔ $n;"
+done

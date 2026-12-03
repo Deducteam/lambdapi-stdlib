@@ -1,0 +1,16 @@
+.*.aux
+*.v
+!mapping.v
+*.vo*
+*.glob
+rocq.mk
+rocq.mk.conf
+.rocq.mk.d
+*.dk*
+dko.mk
+*.lp
+!encoding.lp
+!renaming.lp
+!mapping.lp
+lambdapi.pkg
+.lia.cache
