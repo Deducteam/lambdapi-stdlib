@@ -2,10 +2,7 @@ MAKEFLAGS += -r -k -j$(shell nproc 2>/dev/null || sysctl -n hw.ncpu 2>/dev/null 
 
 LPO_MK := lpo.mk
 
-EXCLUDE := _opam rocq
-EXCEPT := $(EXCLUDE:%=! -path './%/*')
-
-LP := $(shell find . -name '*.lp' $(EXCEPT) -print)
+LP := $(shell ls *.lp)
 LPO := $(LP:%=%o)
 
 .PHONY: default
@@ -21,17 +18,16 @@ include $(LPO_MK)
 
 $(LPO_MK): $(LP)
 	@echo create/update $@ ...
-	@lambdapi depend > $@
+	@lambdapi depend $^ > $@
 
 .PHONY: clean
 clean:
-	-find . -name '*.lpo' $(EXCEPT) -delete
-	-rm $(LPO_MK)
+	-rm -f $(LPO) $(LPO_MK)
 
 .PHONY: install
 install: lambdapi.pkg $(LP) $(LPO)
 	@echo lambdapi install ...
-	@lambdapi install
+	@lambdapi install $^
 
 .PHONY: uninstall
 uninstall: lambdapi.pkg
