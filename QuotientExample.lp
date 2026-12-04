@@ -4,7 +4,7 @@ require open Stdlib.Nat Stdlib.Prod Stdlib.Quotient;
 
 symbol intrel (p q:τ(nat × nat)) ≔ (p ₁) + (q ₂) = (q ₁) + (p ₂);
 
-symbol refl_intrel p : π(intrel p p) ≔
+opaque symbol refl_intrel p : π(intrel p p) ≔
 begin
   reflexivity
 end;

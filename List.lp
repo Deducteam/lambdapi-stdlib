@@ -1149,7 +1149,7 @@ begin
         refine mem_rcons_left eqn 0 (size l +1) (indexes (x ⸬ l)) h }
 end;
 
-symbol +1∈iota+1 n m k :
+opaque symbol +1∈iota+1 n m k :
   π (∈ eqn n (iota m k)) → π (∈ eqn (n +1) (iota (m +1) k)) ≔
 begin
   assume n;
@@ -1907,7 +1907,7 @@ with split ($x ⸬ □) ↪ ($x ⸬ □) ‚ □
 with split ($x ⸬ $y ⸬ $l) ↪
     let res ≔ split $l in ($x ⸬ (res ₁)) ‚ ($y ⸬ (res ₂));
 
-// merge and mergesort are parametrised by a boolean ordering on the elements
+// merge and mergesort are parametrized by a boolean ordering on the elements
 
 symbol merge [a] : (τ a → τ a → 𝔹) → 𝕃 a → 𝕃 a → 𝕃 a;
 
