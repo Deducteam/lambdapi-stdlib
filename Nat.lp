@@ -2016,19 +2016,19 @@ symbol testbit (a n: ℕ) : 𝔹;
 rule testbit $a 0 ↪ odd $a
 with testbit $a ($n +1) ↪ testbit (div2 $a) $n;
 
-symbol testbit_0_l n : π (testbit 0 n = false) ≔
+opaque symbol testbit_0_l n : π (testbit 0 n = false) ≔
 begin induction { reflexivity } { assume x ih; apply ih } end;
 
 symbol Odd n ≔ (`∃ k, (2 * k + 1) = n);
 
-symbol Odd2 n : π (Odd n) → π (Odd (n + 2)) ≔
+opaque symbol Odd2 n : π (Odd n) → π (Odd (n + 2)) ≔
 begin
   assume n h; refine ∃ₑ h _; assume k hk; apply ∃ᵢ (k +1);
   rewrite left hk; simplify rule off; rewrite mulnS; rewrite addnA;
   refine addnC 2 (2 * k + 1)
 end;
 
-symbol odd_spec n : π (Odd n) → π (odd n = true) ≔
+opaque symbol odd_spec n : π (Odd n) → π (odd n = true) ≔
 begin
   assume n h; refine ∃ₑ h _; assume k hk;
   rewrite left hk; rewrite mul2n; rewrite addnC (k + k) _1;
@@ -2037,13 +2037,13 @@ end;
 
 symbol Even n ≔ (`∃ k, 2 * k = n);
 
-symbol even_spec n : π (Even n) → π (even n = true) ≔
+opaque symbol even_spec n : π (Even n) → π (even n = true) ≔
 begin
   assume n h; refine ∃ₑ h _; assume k hk;
   rewrite left hk; rewrite mul2n; apply istrue=true (even_addnn k)
 end;
 
-symbol odd_bitwise op n a b:
+opaque symbol odd_bitwise op n a b:
   π (odd (bitwise op (n +1) a b) = op (odd a) (odd b)) ≔
 begin
   assume op n a b;
@@ -2069,7 +2069,7 @@ begin
   }
 end;
 
-symbol div2_bitwise op n a b :
+opaque symbol div2_bitwise op n a b :
   π (div2 (bitwise op (n +1) a b) = bitwise op n (div2 a) (div2 b)) ≔
 begin
   assume op n a b;
@@ -2090,7 +2090,7 @@ begin
   }
 end;
 
-symbol testbit_bitwise_1 op (hop : Π b, π (op false b = false)) n m a b :
+opaque symbol testbit_bitwise_1 op (hop : Π b, π (op false b = false)) n m a b :
   π (a ≤ n) →
   π (testbit (bitwise op n a b) m = op (testbit a m) (testbit b m))
 ≔ begin
@@ -2121,7 +2121,7 @@ symbol testbit_bitwise_1 op (hop : Π b, π (op false b = false)) n m a b :
   }
 end;
 
-symbol testbit_bitwise_2 op (hop : π (op false false = false)) n m a b :
+opaque symbol testbit_bitwise_2 op (hop : π (op false false = false)) n m a b :
   π (a ≤ n) → π (b ≤ n) →
   π (testbit (bitwise op n a b) m = op (testbit a m) (testbit b m))
 ≔ begin
@@ -2154,7 +2154,7 @@ symbol testbit_bitwise_2 op (hop : π (op false false = false)) n m a b :
   }
 end;
 
-symbol land_spec a b n :
+opaque symbol land_spec a b n :
   π (testbit (a && b) n = (testbit a n and testbit b n)) ≔
 begin
   assume a n b;
@@ -2165,7 +2165,7 @@ begin
   {reflexivity}
 end;
 
-symbol ldiff_spec a b n :
+opaque symbol ldiff_spec a b n :
   π (testbit (diff a b) n = (testbit a n and not (testbit b n))) ≔
 begin
   assume a n b;
@@ -2176,7 +2176,7 @@ begin
   {reflexivity}
 end;
 
-symbol lor_spec a b n :
+opaque symbol lor_spec a b n :
   π (testbit (a ⎪⎪ b) n = (testbit a n or testbit b n)) ≔
 begin
   assume a n b;
@@ -2187,7 +2187,7 @@ begin
   {refine leq_maxr a n }
 end;
 
-symbol xor_spec a b n :
+opaque symbol xor_spec a b n :
   π (testbit (a xor b) n = (testbit a n xorb testbit b n)) ≔
 begin
  assume a n b;

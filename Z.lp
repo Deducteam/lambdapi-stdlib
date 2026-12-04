@@ -87,7 +87,7 @@ rule — Z0 ↪ Z0
 with — (Zpos $p) ↪ Zneg $p
 with — (Zneg $p) ↪ Zpos $p;
 
-symbol —_idem z : π (— — z = z) ≔
+opaque symbol —_idem z : π (— — z = z) ≔
 begin
   induction { reflexivity } { reflexivity } { reflexivity }
 end;
@@ -474,7 +474,7 @@ begin
   induction { reflexivity } { reflexivity } { reflexivity }
 end;
 
-symbol neg_mul_l a b : π (— (a * b) = (— a) * b) ≔
+opaque symbol neg_mul_l a b : π (— (a * b) = (— a) * b) ≔
 begin
   induction
   {reflexivity}
@@ -482,7 +482,7 @@ begin
   { assume a; induction { reflexivity } { reflexivity } { reflexivity } }
 end;
 
-symbol neg_mul_r a b : π (— (a * b) = a * — b) ≔
+opaque symbol neg_mul_r a b : π (— (a * b) = a * — b) ≔
 begin
   induction
   {reflexivity}
@@ -634,7 +634,7 @@ with Zneg _  ≐ Z0      ↪ Lt
 with Zneg _  ≐ Zpos _  ↪ Lt
 with Zneg $p ≐ Zneg $q ↪ opp (compare $p $q);
 
-symbol Zneg≐ p q : π ((Zneg p ≐ Zneg q) = compare q p) ≔
+opaque symbol Zneg≐ p q : π ((Zneg p ≐ Zneg q) = compare q p) ≔
 begin
   assume p q; rewrite compare_com; reflexivity
 end;
