@@ -1,0 +1,10 @@
+*.dk
+*.lp
+!mapping.lp
+!encoding.lp
+Lambdapi/*.lean
+!Lambdapi/mapping.lean
+lambdapi.pkg
+lake-manifest.json
+Lambdapi.lean
+.lake

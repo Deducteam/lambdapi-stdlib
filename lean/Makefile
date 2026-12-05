@@ -118,10 +118,7 @@ EXPORT := lambdapi export -w -v 0 -o stt_lean --encoding encoding.lp --mapping m
 LEANFILES := Lambdapi.lean $(DKFILES:%.dk=Lambdapi/%.lean)
 
 .PHONY: lean
-lean: Lambdapi $(LEANFILES)
-
-Lambdapi:
-	mkdir -p $@
+lean: $(LEANFILES)
 
 Lambdapi.lean: $(DKFILES)
 	for f in $(DKFILES); do echo import Lambdapi.$${f%.dk}; done > $@
@@ -132,7 +129,7 @@ Lambdapi/%.lean: encoding.lp mapping.lp renaming.lp %.dk
 
 .PHONY: clean-lean
 clean-lean: clean-olean
-	-rm -rf Lambdapi Lambdapi.lean
+	-rm -f Lambdapi.lean
 
 ##############################################################################
 # verification of lean files
