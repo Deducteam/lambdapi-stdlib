@@ -1,7 +1,15 @@
-Translation of Lambdapi Stdlib to Rocq
---------------------------------------
+Automatic translation of Lambdapi Stdlib to Rocq
+================================================
 
-To translate the Lambdapi Stdlib to Rocq, simply do: `make`.
+Requirement
+-----------
+
+- lambdapi commit >= 1b62343b > 4.0.0 (5 December 2026)
+
+Translation
+-----------
+
+Simply do `make` in the `rocq/` sub-directory.
 
 How does it work?
 -----------------

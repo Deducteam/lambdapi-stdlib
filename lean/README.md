@@ -1,7 +1,15 @@
-Translation of Lambdapi Stdlib to Lean
---------------------------------------
+Automatic translation of Lambdapi Stdlib to Lean
+------------------------------------------------
 
-To translate the Lambdapi Stdlib to Lean, simply do: `make`.
+Requirement
+-----------
+
+- lambdapi commit >= 1b62343b > 4.0.0 (5 December 2026)
+
+Translation
+-----------
+
+Simply do `make` in the `lean/` sub-directory.
 
 How does it work?
 -----------------
