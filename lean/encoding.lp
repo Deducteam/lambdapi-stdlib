@@ -1,14 +1,14 @@
 // symbols used for encoding simple type theory
 
-builtin "Set" ≔ Sets;
+builtin "Set" ≔ Set;
 builtin "El" ≔ {|τ|};
 builtin "arr" ≔ {|⤳|};
-builtin "prop" ≔ Props;
+builtin "prop" ≔ Prop;
 builtin "Prf" ≔ {|π|};
 builtin "imp" ≔ {|⇒|};
 builtin "not" ≔ {|¬|};
 builtin "or" ≔ {|∨|};
 builtin "and" ≔ {|∧|};
-builtin "eq" ≔ =;
+builtin "eq" ≔ {|=|};
 builtin "all" ≔ {|∀|};
 builtin "ex" ≔ {|∃|};
