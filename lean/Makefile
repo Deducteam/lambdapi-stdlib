@@ -29,10 +29,8 @@ default:
 
 # 1) We remove the "opaque" keywords so that proofs are recorded.
 # 2) We rename the root_path so that it does not clash with Lean's Stdlib.
-# 3) Set.lp is renamed to Sets.lp because "Require Set" fails in Lean.
-# 4) Prop.lp is renamed to Props.lp because "Require Prop" fails in Lean.
 
-LPFILES := $(shell ls ../*.lp | sed -e 's/..\///g' -e 's/Set\.lp/Sets.lp/' -e 's/Prop\.lp/Props.lp/')
+LPFILES := $(shell ls ../*.lp | sed -e 's/..\///g')
 
 .PHONY: lp
 lp: lambdapi.pkg $(LPFILES)
@@ -40,16 +38,9 @@ lp: lambdapi.pkg $(LPFILES)
 lambdapi.pkg: ../lambdapi.pkg
 	sed -e 's/Stdlib/Lambdapi/' $< > $@
 
-SED := sed -e 's/^opaque //' -e 's/ Stdlib\./ Lambdapi./g'
-
-Sets.lp: ../Set.lp
-	$(SED) $< > $@
-
-Props.lp: ../Prop.lp
-	$(SED) $< > $@
-
 %.lp: ../%.lp
-	$(SED) -e 's/\.Set\([ ;]\)/.Sets\1/' -e 's/\.Prop\([ ;]\)/.Props\1/' $< > $@
+	@echo patch $< into $@ ...
+	sed -e 's/ Stdlib\./ Lambdapi./g' -e 's/^opaque //' $< > $@
 
 KEEP := encoding mapping renaming
 EXCEPT := $(KEEP:%=-a ! -name %.lp)
@@ -123,9 +114,14 @@ lean: $(LEANFILES)
 Lambdapi.lean: $(DKFILES)
 	for f in $(DKFILES); do echo import Lambdapi.$${f%.dk}; done > $@
 
+PATCH := sed -e '/^set_option linter.style.header false/d' \
+	-e '/^set_option linter.style.missingEnd false/d' \
+	-e '/^set_option linter.style.longLine false/d' \
+	-e '/^set_option linter.style.nameCheck false/d'
+
 Lambdapi/%.lean: encoding.lp mapping.lp renaming.lp %.dk
 	@echo lambdapi export -o stt_lean $*.dk > $@
-	@$(EXPORT) --requiring Lambdapi.mapping --use-notations --renaming renaming.lp $*.dk > $@ || (rm -f $@; exit 1)
+	@$(EXPORT) --requiring Lambdapi.mapping --use-notations --renaming renaming.lp $*.dk | $(PATCH) > $@ || (rm -f $@; exit 1)
 
 .PHONY: clean-lean
 clean-lean: clean-olean
