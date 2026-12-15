@@ -16,6 +16,7 @@
 - `HOL`: higher-order logic
 - `Impred`: impredicativity (quantification on propositions)
 - `List`: polymorphic lists
+- `N`: binary natural numbers
 - `NaryFun`: n-ary functions and relations
 - `Nat`: unary natural numbers
 - `Option`: option type
