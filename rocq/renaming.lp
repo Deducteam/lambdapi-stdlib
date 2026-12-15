@@ -96,7 +96,6 @@ builtin "impi" ≔ {|impᵢ|};
 builtin "impe" ≔ {|impₑ|};
 builtin "ind_Nat2" ≔ {|ind_ℕ2|};
 builtin "ind_Nat_strong" ≔ {|ind_ℕ_strong|};
-builtin "ind_Poseano" ≔ {|ind_ℙeano|};
 builtin "ind_Bool_eq" ≔ {|ind_𝔹_eq|};
 builtin "ind_List2" ≔ {|ind_𝕃2|};
 builtin "ind_List_size" ≔ {|ind_𝕃_size|};

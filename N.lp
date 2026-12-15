@@ -210,13 +210,13 @@ end;
 
 // ℕ-like Induction Principle
 
-opaque symbol ind_Neano p :
+opaque symbol ind_Peano p :
   π (p N0) → (Π x, π (p x) → π (p (succ x))) → Π x, π (p x) ≔
 begin
   assume p p0 psucc;
   induction
   { apply p0 }
-  { refine ind_ℙeano (λ q, p (Npos q)) _ _
+  { refine Pos.ind_Peano (λ q, p (Npos q)) _ _
     { apply psucc N0 p0 }
     { assume q h; apply psucc (Npos q) h } }
 end;
