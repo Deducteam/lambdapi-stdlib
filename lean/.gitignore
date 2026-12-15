@@ -8,3 +8,5 @@ lambdapi.pkg
 lake-manifest.json
 Lambdapi.lean
 .lake
+.invalid-names
+.*.dk-invalid-names
