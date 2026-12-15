@@ -377,6 +377,137 @@ def zcmp : Z → Z → Ordering
   | .Zneg _, .Zpos _ => .lt
   | .Zneg p, .Zneg q => opp (compare_acc p .eq q)
 
+/-! N -/
+
+inductive N : Type
+  | N0 : N
+  | Npos : Pos → N
+
+instance : Nonempty N := ⟨.N0⟩
+
+def isN0 : N → Bool
+  | .N0 => true
+  | .Npos _ => false
+
+def isNpos : N → Bool
+  | .N0 => false
+  | .Npos _ => true
+
+def projNpos : N → Pos
+  | .Npos p => p
+  | .N0 => .H
+
+def nsucc : N → N
+  | .N0 => .Npos .H
+  | .Npos p => .Npos (succ p)
+
+def pos_pred_N : Pos → N
+  | .H => .N0
+  | .O p => .Npos (pos_pred_double p)
+  | .I p => .Npos (.O p)
+
+def npred : N → N
+  | .N0 => .N0
+  | .Npos p => pos_pred_N p
+
+def ndouble : N → N
+  | .N0 => .N0
+  | .Npos p => .Npos (.O p)
+
+def nsucc_double : N → N
+  | .N0 => .Npos .H
+  | .Npos p => .Npos (.I p)
+
+def npred_double : N → N
+  | .N0 => .N0
+  | .Npos p => .Npos (pos_pred_double p)
+
+def ndiv2 : N → N
+  | .N0 => .N0
+  | .Npos .H => .N0
+  | .Npos (.O p) => .Npos p
+  | .Npos (.I p) => .Npos p
+
+def nval : N → Nat
+  | .N0 => .zero
+  | .Npos p => val p
+
+def of_nat : Nat → N
+  | .zero => .N0
+  | .succ n => nsucc (of_nat n)
+
+def nadd : N → N → N
+  | .N0, y => y
+  | .Npos p, .N0 => .Npos p
+  | .Npos p, .Npos q => .Npos (padd p q)
+
+inductive mask : Type
+  | IsNul : mask
+  | IsPos : Pos → mask
+  | IsNeg : mask
+
+instance : Nonempty mask := ⟨.IsNul⟩
+
+def double_mask : mask → mask
+  | .IsNul => .IsNul
+  | .IsPos p => .IsPos (.O p)
+  | .IsNeg => .IsNeg
+
+def succ_double_mask : mask → mask
+  | .IsNul => .IsPos .H
+  | .IsPos p => .IsPos (.I p)
+  | .IsNeg => .IsNeg
+
+def double_pred_mask : Pos → mask
+  | .I p => .IsPos (.O (.O p))
+  | .O p => .IsPos (.O (pos_pred_double p))
+  | .H => .IsNul
+
+mutual
+
+def sub_mask : Pos → Pos → mask
+  | .I p, .I q => double_mask (sub_mask p q)
+  | .I p, .O q => succ_double_mask (sub_mask p q)
+  | .I p, .H => .IsPos (.O p)
+  | .O p, .I q => succ_double_mask (sub_mask_carry p q)
+  | .O p, .O q => double_mask (sub_mask p q)
+  | .O p, .H => .IsPos (pos_pred_double p)
+  | .H, .H => .IsNul
+  | .H, .I _ => .IsNeg
+  | .H, .O _ => .IsNeg
+
+def sub_mask_carry : Pos → Pos → mask
+  | .I p, .I q => succ_double_mask (sub_mask_carry p q)
+  | .I p, .O q => double_mask (sub_mask p q)
+  | .I p, .H => .IsPos (pos_pred_double p)
+  | .O p, .I q => double_mask (sub_mask_carry p q)
+  | .O p, .O q => succ_double_mask (sub_mask_carry p q)
+  | .O p, .H => double_pred_mask p
+  | .H, _ => .IsNeg
+
+end
+
+def mask_to_N : mask → N
+  | .IsNul => .N0
+  | .IsPos p => .Npos p
+  | .IsNeg => .N0
+
+def nsub : N → N → N
+  | .N0, _ => .N0
+  | .Npos p, .N0 => .Npos p
+  | .Npos p, .Npos q => mask_to_N (sub_mask p q)
+
+def nmul : N → N → N
+  | .N0, _ => .N0
+  | .Npos _, .N0 => .N0
+  | .Npos p, .Npos q => .Npos (pmul p q)
+
+def ncmp : N → N → Ordering
+  | .N0, .N0 => .eq
+  | .N0, .Npos _ => .lt
+  | .Npos _, .N0 => .gt
+  | .Npos p, .Npos q => compare_acc p .eq q
+
 /-! Coprod -/
 
 def sum_case (a b c : Type) :
@@ -981,6 +1112,17 @@ theorem ind_Z (p : Z → Prop) (h0 : p .Z0) (hp : ∀ x, p (.Zpos x))
   | .Z0 => h0
   | .Zpos x => hp x
   | .Zneg x => hn x
+
+theorem ind_N (p : N → Prop) (h0 : p .N0) (hp : ∀ x, p (.Npos x)) :
+    ∀ x, p x
+  | .N0 => h0
+  | .Npos x => hp x
+
+theorem ind_mask (p : mask → Prop) (h0 : p .IsNul)
+    (hp : ∀ x, p (.IsPos x)) (hn : p .IsNeg) : ∀ x, p x
+  | .IsNul => h0
+  | .IsPos x => hp x
+  | .IsNeg => hn
 
 abbrev nil (a : Type) : List a := []
 

@@ -233,7 +233,9 @@ opaque symbol add0n x : π (add N0 x = x) ≔
 begin reflexivity end;
 
 opaque symbol addn0 x : π (add x N0 = x) ≔
-begin reflexivity end;
+begin
+  induction { reflexivity } { assume p; reflexivity }
+end;
 
 opaque symbol nat_add x y : π (nat (add x y) = nat x + nat y) ≔
 begin
@@ -267,7 +269,7 @@ end;
 opaque symbol add_com x y : π (add x y = add y x) ≔
 begin
   induction
-  { reflexivity }
+  { assume y; rewrite addn0; reflexivity }
   { assume p; induction
     { reflexivity }
     { assume q; simplify; rewrite Pos.add_com; reflexivity } }
@@ -378,7 +380,9 @@ opaque symbol sub0n x : π (sub N0 x = N0) ≔
 begin reflexivity end;
 
 opaque symbol subn0 x : π (sub x N0 = x) ≔
-begin reflexivity end;
+begin
+  induction { reflexivity } { assume p; reflexivity }
+end;
 
 opaque symbol subnn x : π (sub x x = N0) ≔
 begin
@@ -399,7 +403,9 @@ opaque symbol mul0n x : π (mul N0 x = N0) ≔
 begin reflexivity end;
 
 opaque symbol muln0 x : π (mul x N0 = N0) ≔
-begin reflexivity end;
+begin
+  induction { reflexivity } { assume p; reflexivity }
+end;
 
 opaque symbol mul1n x : π (mul (Npos H) x = x) ≔
 begin
@@ -416,7 +422,7 @@ end;
 opaque symbol mul_com x y : π (mul x y = mul y x) ≔
 begin
   induction
-  { reflexivity }
+  { assume y; rewrite muln0; reflexivity }
   { assume p; induction
     { reflexivity }
     { assume q; simplify; rewrite Pos.mul_com; reflexivity } }
