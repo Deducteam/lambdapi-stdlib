@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 - rocq/ sub-directory: automatic translation to Rocq
+- lean/ sub-directory: automatic translation to Lean
+- N.lp: binary natural numbers
 
 ### Changed
 - PropExt: renamed a few lemmas, and removed a few equational lemmas that were instances of other lemmas (#89)
