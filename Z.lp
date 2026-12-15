@@ -314,7 +314,7 @@ end;
 opaque symbol sub_add_Zpos a b c : π (sub a b + Zpos c = sub (add a c) b) ≔
 begin
   assume a b c;
-  refine ind_ℙeano (λ c, sub a b + Zpos c = sub (add a c) b) _ _ c
+  refine ind_Peano (λ c, sub a b + Zpos c = sub (add a c) b) _ _ c
   // case H
   { simplify; rewrite addnH; rewrite sub_succ; reflexivity }
   // case succ
@@ -514,7 +514,7 @@ opaque symbol mul_distr_sub_pos_l (a x y : ℙ) :
   π (Zpos a * sub x y = sub (mul a x) (mul a y)) ≔
 begin
   assume a x y;
-  refine ind_ℙeano (λ a, Zpos a * sub x y = sub (mul a x) (mul a y)) _ _ a
+  refine ind_Peano (λ a, Zpos a * sub x y = sub (mul a x) (mul a y)) _ _ a
   { simplify; rewrite *_com (Zpos H) (sub x y); refine *_neutral (sub x y) }
   { assume b IH;
     rewrite *_Zpos_succ b (sub x y); rewrite IH;

@@ -14,3 +14,5 @@ dko.mk
 !mapping.lp
 lambdapi.pkg
 .lia.cache
+.invalid-names
+.*.dk-invalid-names

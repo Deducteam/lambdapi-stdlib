@@ -70,7 +70,7 @@ dk: $(DKFILES)
 	lambdapi export -o dk -w -v 0 $< > $@
 
 .PHONY: clean-dk
-clean-dk: clean-dko clean-v
+clean-dk: clean-dko clean-v clean-invalid-names
 	-find . -name '*.dk' -delete
 	-rm -f dko.mk
 
@@ -99,18 +99,22 @@ clean-dko:
 ##############################################################################
 # generate renaming.lp to handle names that are invalid in rocq
 
-renaming.lp: renaming renaming.sed /tmp/invalid-names
-	./renaming < /tmp/invalid-names > $@
+renaming.lp: renaming renaming.sed .invalid-names
+	./renaming < .invalid-names > $@
 
 # sort -u does not work properly with Unicode characters on MacOS!
-/tmp/invalid-names: $(DKFILES:%.dk=/tmp/%.dk-invalid-names)
+.invalid-names: $(DKFILES:%.dk=.%.dk-invalid-names)
 	@cat $^ | LC_ALL=C.UTF-8 sort | sed '$$!N; /^\(.*\)\n\1$$/!P; D' > $@
 
 EXPORT := lambdapi export -w -v 0 -o stt_rocq --encoding encoding.lp --mapping mapping.lp
 
-/tmp/%.dk-invalid-names: encoding.lp mapping.lp %.dk
+.%.dk-invalid-names: encoding.lp mapping.lp %.dk
 	@echo check names in $*.dk ...
 	@$(EXPORT) --only-check-names $*.dk > $@
+
+.PHONY: clean-invalid-names
+clean-invalid-names:
+	-rm -f .invalid-names .*-invalid-names
 
 ##############################################################################
 # generation of rocq files

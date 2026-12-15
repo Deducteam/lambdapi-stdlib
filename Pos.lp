@@ -189,7 +189,7 @@ end;
 
 // ℕ-like Induction Principle
 
-opaque symbol ind_ℙeano p : π (p H) → (Π x, π (p x) → π (p (succ x))) → Π x, π (p x) ≔
+opaque symbol ind_Peano p : π (p H) → (Π x, π (p x) → π (p (succ x))) → Π x, π (p x) ≔
 begin
   assume p pH psucc;
   have i: π(`∀ n, `∀ x, nat x = n ⇒ p x) {
@@ -322,7 +322,7 @@ end;
 
 opaque symbol add_succ_right x y : π (add x (succ y) = succ (add x y)) ≔
 begin
-  refine ind_ℙeano (λ x, `∀ y, add x (succ y) = succ (add x y)) _ _
+  refine ind_Peano (λ x, `∀ y, add x (succ y) = succ (add x y)) _ _
   // case H
   { assume n; rewrite addHn; rewrite addHn; reflexivity }
   // case succ
@@ -334,7 +334,7 @@ end;
 
 opaque symbol add_assoc x y z : π (add (add x y) z = add x (add y z)) ≔
 begin
-  refine ind_ℙeano (λ x, `∀ y, `∀ z, add (add x y) z = add x (add y z)) _ _
+  refine ind_Peano (λ x, `∀ y, `∀ z, add (add x y) z = add x (add y z)) _ _
   // case H
   { assume m n; rewrite addHn; rewrite addHn; refine add_succ m n }
   // case succ
@@ -347,7 +347,7 @@ end;
 
 opaque symbol add_com x y : π (add x y = add y x) ≔
 begin
-  refine ind_ℙeano (λ x, `∀ y, add x y = add y x) _ _
+  refine ind_Peano (λ x, `∀ y, add x y = add y x) _ _
   // case H
   { assume n; rewrite addHn; rewrite addnH; reflexivity}
   // case succ
@@ -359,7 +359,7 @@ end;
 
 opaque symbol nat_add p q : π (nat (add p q) = nat p + nat q) ≔
 begin
-  refine ind_ℙeano (λ p, `∀ q, nat (add p q) = nat p + nat q) _ _
+  refine ind_Peano (λ p, `∀ q, nat (add p q) = nat p + nat q) _ _
   // case H
   { assume q; rewrite addHn; rewrite natS; reflexivity }
   // case succ
@@ -622,7 +622,7 @@ end;
 opaque symbol compare_compat_add a x y :
   π (compare (add x a) (add y a) = compare x y) ≔
 begin
-  refine ind_ℙeano (λ a, `∀ x, `∀ y, compare (add x a) (add y a) = compare x y) _ _
+  refine ind_Peano (λ a, `∀ x, `∀ y, compare (add x a) (add y a) = compare x y) _ _
   // case H
   { assume x y; rewrite addnH; rewrite addnH; refine compare_succ_succ x y Eq }
   // case succ
@@ -719,7 +719,7 @@ end;
 
 opaque symbol mul_distr_l a x y : π (mul a (add x y) = add (mul a x) (mul a y)) ≔
 begin
-  refine ind_ℙeano (λ a, `∀ x, `∀ y, mul a (add x y) = add (mul a x) (mul a y)) _ _
+  refine ind_Peano (λ a, `∀ x, `∀ y, mul a (add x y) = add (mul a x) (mul a y)) _ _
   // case H
   { reflexivity }
   // case succ
@@ -752,7 +752,7 @@ end;
 opaque symbol mul_assoc x y z : π (mul (mul x y) z = mul x (mul y z)) ≔
 begin
   assume x y;
-  refine ind_ℙeano (λ z, mul (mul x y) z = mul x (mul y z)) _ _
+  refine ind_Peano (λ z, mul (mul x y) z = mul x (mul y z)) _ _
   // case H
   { simplify; rewrite mul_H_right; rewrite mul_H_right; reflexivity }
   // case succ
