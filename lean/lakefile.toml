@@ -1,0 +1,9 @@
+name = "Lambdapi"
+defaultTargets = ["Lambdapi"]
+[[lean_lib]]
+name = "Lambdapi"
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3

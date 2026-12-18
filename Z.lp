@@ -87,7 +87,7 @@ rule — Z0 ↪ Z0
 with — (Zpos $p) ↪ Zneg $p
 with — (Zneg $p) ↪ Zpos $p;
 
-symbol —_idem z : π (— — z = z) ≔
+opaque symbol —_idem z : π (— — z = z) ≔
 begin
   induction { reflexivity } { reflexivity } { reflexivity }
 end;
@@ -314,7 +314,7 @@ end;
 opaque symbol sub_add_Zpos a b c : π (sub a b + Zpos c = sub (add a c) b) ≔
 begin
   assume a b c;
-  refine ind_ℙeano (λ c, sub a b + Zpos c = sub (add a c) b) _ _ c
+  refine ind_Peano (λ c, sub a b + Zpos c = sub (add a c) b) _ _ c
   // case H
   { simplify; rewrite addnH; rewrite sub_succ; reflexivity }
   // case succ
@@ -474,7 +474,7 @@ begin
   induction { reflexivity } { reflexivity } { reflexivity }
 end;
 
-symbol neg_mul_l a b : π (— (a * b) = (— a) * b) ≔
+opaque symbol neg_mul_l a b : π (— (a * b) = (— a) * b) ≔
 begin
   induction
   {reflexivity}
@@ -482,7 +482,7 @@ begin
   { assume a; induction { reflexivity } { reflexivity } { reflexivity } }
 end;
 
-symbol neg_mul_r a b : π (— (a * b) = a * — b) ≔
+opaque symbol neg_mul_r a b : π (— (a * b) = a * — b) ≔
 begin
   induction
   {reflexivity}
@@ -514,7 +514,7 @@ opaque symbol mul_distr_sub_pos_l (a x y : ℙ) :
   π (Zpos a * sub x y = sub (mul a x) (mul a y)) ≔
 begin
   assume a x y;
-  refine ind_ℙeano (λ a, Zpos a * sub x y = sub (mul a x) (mul a y)) _ _ a
+  refine ind_Peano (λ a, Zpos a * sub x y = sub (mul a x) (mul a y)) _ _ a
   { simplify; rewrite *_com (Zpos H) (sub x y); refine *_neutral (sub x y) }
   { assume b IH;
     rewrite *_Zpos_succ b (sub x y); rewrite IH;
@@ -634,7 +634,7 @@ with Zneg _  ≐ Z0      ↪ Lt
 with Zneg _  ≐ Zpos _  ↪ Lt
 with Zneg $p ≐ Zneg $q ↪ opp (compare $p $q);
 
-symbol Zneg≐ p q : π ((Zneg p ≐ Zneg q) = compare q p) ≔
+opaque symbol Zneg≐ p q : π ((Zneg p ≐ Zneg q) = compare q p) ≔
 begin
   assume p q; rewrite compare_com; reflexivity
 end;

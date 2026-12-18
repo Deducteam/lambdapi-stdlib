@@ -93,15 +93,15 @@ with succ H ↪ O H;
 
 // Interpretation of ℙ in ℕ
 
-symbol val : ℙ → ℕ;
+symbol nat : ℙ → ℕ;
 
-rule val H ↪ 1
-with val (O $x) ↪ 2 * val $x
-with val (I $x) ↪ val (O $x) +1;
+rule nat H ↪ 1
+with nat (O $x) ↪ 2 * nat $x
+with nat (I $x) ↪ nat (O $x) +1;
 
-assert ⊢ val (O (I H)) ≡ 6;
+assert ⊢ nat (O (I H)) ≡ 6;
 
-opaque symbol valS x : π(val (succ x) = val x +1) ≔
+opaque symbol natS x : π(nat (succ x) = nat x +1) ≔
 begin
   induction
   { assume x h; simplify; rewrite h; simplify; rewrite addn0; rewrite addnS; reflexivity}
@@ -109,78 +109,78 @@ begin
   { reflexivity }
 end;
 
-opaque symbol val_surj [n] : π(n ≠ 0 ⇒ `∃ x, val x = n) ≔
+opaque symbol nat_surj [n] : π(n ≠ 0 ⇒ `∃ x, nat x = n) ≔
 begin
   induction
   { assume h; apply ⊥ₑ; apply h; reflexivity }
   { assume n h i; apply ∨ₑ (casen n)
     { assume j; apply ∃ᵢ H; rewrite j; reflexivity }
     { assume j; apply ∃ₑ (h j); assume p k; apply ∃ᵢ (succ p);
-      rewrite left k; apply valS p /*FIXME*/ }
+      rewrite left k; apply natS p /*FIXME*/ }
   }
 end;
 
-opaque symbol val≠0 x : π(val x ≠ 0) ≔
+opaque symbol nat≠0 x : π(nat x ≠ 0) ≔
 begin
   induction
   { assume x h; refine s≠0 }
   { assume x h; simplify; assume i;
-    have i' :  π ((val x + (val x)) = 0)
-      {rewrite left .[x in ((_ + x) = _)] addn0 (val x);
+    have i' :  π ((nat x + (nat x)) = 0)
+      {rewrite left .[x in ((_ + x) = _)] addn0 (nat x);
       refine i};
-    apply h (∧ₑ₁ (∧ₑ₁ (addn_eq0 (val x) (val x)) i'))
+    apply h (∧ₑ₁ (∧ₑ₁ (addn_eq0 (nat x) (nat x)) i'))
   }
   { refine s≠0 }
 end;
 
-opaque symbol 2*val≠0 x : π(val x + val x ≠ 0) ≔
+opaque symbol 2*nat≠0 x : π(nat x + nat x ≠ 0) ≔
 begin
-  assume x h; apply ⊥ₑ; apply val≠0 x; apply 2*=0; apply h
+  assume x h; apply ⊥ₑ; apply nat≠0 x; apply 2*=0; apply h
 end;
 
-opaque symbol val_inj [x y] : π(val x = val y) → π(x = y) ≔
+opaque symbol nat_inj [x y] : π(nat x = nat y) → π(x = y) ≔
 begin
   induction
   { assume x h; induction
     { simplify; assume y i j; rewrite h y _
         { apply 2*_inj; apply +1_inj;
-          have j' : π ((((val x + (val x + 0)) +1) = ((val y + (val y + 0)) +1)) ⇒ (((val x + val x) +1) = ((val y + val y) +1)))
+          have j' : π ((((nat x + (nat x + 0)) +1) = ((nat y + (nat y + 0)) +1)) ⇒ (((nat x + nat x) +1) = ((nat y + nat y) +1)))
             {rewrite addn0; rewrite addn0; assume h0; refine h0};
         apply (j' j) }
         { reflexivity }
     }
     { simplify; assume y i j; apply ⊥ₑ;
-      have H: π ((((val x + (val x + 0)) +1) = (val y + (val y + 0))) ⇒ (((val x + val x) +1) = (val y + val y)))
+      have H: π ((((nat x + (nat x + 0)) +1) = (nat y + (nat y + 0))) ⇒ (((nat x + nat x) +1) = (nat y + nat y)))
         {rewrite addn0; rewrite addn0; assume h0; refine h0};
-      apply addnnS≠addnn (val x) (val y) (H j) }
-    { simplify; assume i; apply ⊥ₑ; apply 2*val≠0 x; apply +1_inj;
-      have H: π ((((val x + (val x + 0)) +1) = 1) ⇒ (((val x + val x) +1) = 1))
+      apply addnnS≠addnn (nat x) (nat y) (H j) }
+    { simplify; assume i; apply ⊥ₑ; apply 2*nat≠0 x; apply +1_inj;
+      have H: π ((((nat x + (nat x + 0)) +1) = 1) ⇒ (((nat x + nat x) +1) = 1))
         {rewrite addn0; assume h0; refine h0};
     apply (H i) }
   }
   { assume x h; induction
     { simplify; assume y i j; apply ⊥ₑ;
-    have H: π (((val x + (val x + 0)) = ((val y + (val y + 0)) +1)) ⇒ ((val x + val x) = ((val y + val y) +1)))
+    have H: π (((nat x + (nat x + 0)) = ((nat y + (nat y + 0)) +1)) ⇒ ((nat x + nat x) = ((nat y + nat y) +1)))
         {rewrite addn0; rewrite addn0; assume h0; refine h0};
-      apply addnnS≠addnn (val y) (val x) (eq_sym (H j)) }
+      apply addnnS≠addnn (nat y) (nat x) (eq_sym (H j)) }
     { simplify; assume y i j; apply feq O; apply h; apply 2*_inj;
-      have H: π (((val x + (val x + 0)) = (val y + (val y + 0))) ⇒ ((val x + val x) = (val y + val y)))
+      have H: π (((nat x + (nat x + 0)) = (nat y + (nat y + 0))) ⇒ ((nat x + nat x) = (nat y + nat y)))
         {rewrite addn0; rewrite addn0; assume h0; refine h0};
     apply (H j) }
-    { assume i; apply ⊥ₑ; apply addnnS≠addnn 0 (val x); symmetry; simplify;
-      have H: π ((val (O x) = val H) ⇒ ((val x + val x) = 1))
-        {simplify val; simplify *; simplify *; simplify *; rewrite addn0; assume h0; refine h0};
+    { assume i; apply ⊥ₑ; apply addnnS≠addnn 0 (nat x); symmetry; simplify;
+      have H: π ((nat (O x) = nat H) ⇒ ((nat x + nat x) = 1))
+        {simplify nat; simplify *; simplify *; simplify *; rewrite addn0; assume h0; refine h0};
     apply (H i)
     }
   }
   { induction
-    { simplify; assume x h i; apply ⊥ₑ; apply val≠0 x; apply 2*=0; apply +1_inj;
+    { simplify; assume x h i; apply ⊥ₑ; apply nat≠0 x; apply 2*=0; apply +1_inj;
       symmetry;
-      have H: π ((1 = ((val x + (val x + 0)) +1)) ⇒ (1 = ((val x + val x) +1)))
+      have H: π ((1 = ((nat x + (nat x + 0)) +1)) ⇒ (1 = ((nat x + nat x) +1)))
         {rewrite addn0; assume h0; refine h0};
       apply (H i) }
-    { simplify; assume x h i; apply ⊥ₑ; apply addnnS≠addnn 0 (val x); simplify;
-      have H: π ((1 = (val x + (val x + 0))) ⇒ (1 = (val x + val x)))
+    { simplify; assume x h i; apply ⊥ₑ; apply addnnS≠addnn 0 (nat x); simplify;
+      have H: π ((1 = (nat x + (nat x + 0))) ⇒ (1 = (nat x + nat x)))
         {rewrite addn0; assume h0; refine h0};
     apply (H i) }
     { reflexivity }
@@ -189,28 +189,28 @@ end;
 
 // ℕ-like Induction Principle
 
-opaque symbol ind_ℙeano p : π (p H) → (Π x, π (p x) → π (p (succ x))) → Π x, π (p x) ≔
+opaque symbol ind_Peano p : π (p H) → (Π x, π (p x) → π (p (succ x))) → Π x, π (p x) ≔
 begin
   assume p pH psucc;
-  have i: π(`∀ n, `∀ x, val x = n ⇒ p x) {
+  have i: π(`∀ n, `∀ x, nat x = n ⇒ p x) {
     induction
     { induction
       { assume x h i; apply ⊥ₑ (s≠0 i) }
-      { assume x h i; apply ⊥ₑ (val≠0 (O x) i) }
+      { assume x h i; apply ⊥ₑ (nat≠0 (O x) i) }
       { assume i; apply ⊥ₑ (s≠0 i) }
     }
     { assume n h x; apply ∨ₑ (casen n)
       { assume i; rewrite i; assume j;
-        have k: π(x = H) { apply val_inj; apply j };
+        have k: π(x = H) { apply nat_inj; apply j };
         rewrite k; apply pH
       }
-      { assume i; apply ∃ₑ (val_surj i); assume y j; rewrite left j;
-        rewrite left valS; assume k; have l: π(x = succ y) { apply val_inj k };
+      { assume i; apply ∃ₑ (nat_surj i); assume y j; rewrite left j;
+        rewrite left natS; assume k; have l: π(x = succ y) { apply nat_inj k };
         rewrite l; apply psucc y; apply h; apply j
       }
     }
   };
-  assume x; apply i (val x); reflexivity
+  assume x; apply i (nat x); reflexivity
 end;
 
 // Addition of ℙ numbers with and without a carry
@@ -322,7 +322,7 @@ end;
 
 opaque symbol add_succ_right x y : π (add x (succ y) = succ (add x y)) ≔
 begin
-  refine ind_ℙeano (λ x, `∀ y, add x (succ y) = succ (add x y)) _ _
+  refine ind_Peano (λ x, `∀ y, add x (succ y) = succ (add x y)) _ _
   // case H
   { assume n; rewrite addHn; rewrite addHn; reflexivity }
   // case succ
@@ -334,7 +334,7 @@ end;
 
 opaque symbol add_assoc x y z : π (add (add x y) z = add x (add y z)) ≔
 begin
-  refine ind_ℙeano (λ x, `∀ y, `∀ z, add (add x y) z = add x (add y z)) _ _
+  refine ind_Peano (λ x, `∀ y, `∀ z, add (add x y) z = add x (add y z)) _ _
   // case H
   { assume m n; rewrite addHn; rewrite addHn; refine add_succ m n }
   // case succ
@@ -347,12 +347,24 @@ end;
 
 opaque symbol add_com x y : π (add x y = add y x) ≔
 begin
-  refine ind_ℙeano (λ x, `∀ y, add x y = add y x) _ _
+  refine ind_Peano (λ x, `∀ y, add x y = add y x) _ _
   // case H
   { assume n; rewrite addHn; rewrite addnH; reflexivity}
   // case succ
   { assume x xrec y;
     rewrite add_succ; rewrite add_succ_right; rewrite xrec; reflexivity }
+end;
+
+// Interaction of nat with the addition
+
+opaque symbol nat_add p q : π (nat (add p q) = nat p + nat q) ≔
+begin
+  refine ind_Peano (λ p, `∀ q, nat (add p q) = nat p + nat q) _ _
+  // case H
+  { assume q; rewrite addHn; rewrite natS; reflexivity }
+  // case succ
+  { assume p h q; rewrite add_succ; rewrite natS; rewrite natS;
+    rewrite h; reflexivity }
 end;
 
 // function λ x, 2 * x - 1
@@ -610,7 +622,7 @@ end;
 opaque symbol compare_compat_add a x y :
   π (compare (add x a) (add y a) = compare x y) ≔
 begin
-  refine ind_ℙeano (λ a, `∀ x, `∀ y, compare (add x a) (add y a) = compare x y) _ _
+  refine ind_Peano (λ a, `∀ x, `∀ y, compare (add x a) (add y a) = compare x y) _ _
   // case H
   { assume x y; rewrite addnH; rewrite addnH; refine compare_succ_succ x y Eq }
   // case succ
@@ -707,7 +719,7 @@ end;
 
 opaque symbol mul_distr_l a x y : π (mul a (add x y) = add (mul a x) (mul a y)) ≔
 begin
-  refine ind_ℙeano (λ a, `∀ x, `∀ y, mul a (add x y) = add (mul a x) (mul a y)) _ _
+  refine ind_Peano (λ a, `∀ x, `∀ y, mul a (add x y) = add (mul a x) (mul a y)) _ _
   // case H
   { reflexivity }
   // case succ
@@ -740,7 +752,7 @@ end;
 opaque symbol mul_assoc x y z : π (mul (mul x y) z = mul x (mul y z)) ≔
 begin
   assume x y;
-  refine ind_ℙeano (λ z, mul (mul x y) z = mul x (mul y z)) _ _
+  refine ind_Peano (λ z, mul (mul x y) z = mul x (mul y z)) _ _
   // case H
   { simplify; rewrite mul_H_right; rewrite mul_H_right; reflexivity }
   // case succ
@@ -760,16 +772,16 @@ builtin "pos_succ_double" ≔ I;
 
 // shortcuts
 
-symbol _1 ≔ H; assert ⊢ val _1 ≡ 1;
-symbol _2 ≔ O H; assert ⊢ val _2 ≡ 2;
-symbol _3 ≔ I H; assert ⊢ val _3 ≡ 3;
-symbol _4 ≔ O (O H); assert ⊢ val _4 ≡ 4;
-symbol _5 ≔ I (O H); assert ⊢ val _5 ≡ 5;
-symbol _6 ≔ O (I H); assert ⊢ val _6 ≡ 6;
-symbol _7 ≔ I (I H); assert ⊢ val _7 ≡ 7;
-symbol _8 ≔ O (O (O H)); assert ⊢ val _8 ≡ 8;
-symbol _9 ≔ I (O (O H)); assert ⊢ val _9 ≡ 9;
-symbol _10 ≔ O (I (O H)); assert ⊢ val _10 ≡ 10;
+symbol _1 ≔ H; assert ⊢ nat _1 ≡ 1;
+symbol _2 ≔ O H; assert ⊢ nat _2 ≡ 2;
+symbol _3 ≔ I H; assert ⊢ nat _3 ≡ 3;
+symbol _4 ≔ O (O H); assert ⊢ nat _4 ≡ 4;
+symbol _5 ≔ I (O H); assert ⊢ nat _5 ≡ 5;
+symbol _6 ≔ O (I H); assert ⊢ nat _6 ≡ 6;
+symbol _7 ≔ I (I H); assert ⊢ nat _7 ≡ 7;
+symbol _8 ≔ O (O (O H)); assert ⊢ nat _8 ≡ 8;
+symbol _9 ≔ I (O (O H)); assert ⊢ nat _9 ≡ 9;
+symbol _10 ≔ O (I (O H)); assert ⊢ nat _10 ≡ 10;
 
 // enable parsing of positive numbers in decimal notation
 

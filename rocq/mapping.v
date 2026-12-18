@@ -1,4 +1,5 @@
-From Stdlib Require Export Classical_Prop ClassicalEpsilon Bool Arith List PArith ZArith.
+From Stdlib Require Export Classical_Prop ClassicalEpsilon Bool Arith List.
+From Stdlib Require Export PArith NArith ZArith.
 From Stdlib Require Export FunctionalExtensionality.
 From Stdlib Require Import Lia PropExtensionality Relation_Operators.
 (* Not imported because it would hide functions on lists like length. *)
@@ -115,6 +116,34 @@ Fixpoint val p :=
 (* Not mapped to Pos.compare_cont because its arguments are in a different
    order. *)
 Definition compare_acc p c q := Pos.compare_cont c p q.
+
+(* N *)
+
+Definition N' := {| type := N; el := N0 |}.
+Canonical N'.
+
+Definition isN0 x := match x with N0 => true | _ => false end.
+Definition isNpos x := match x with Npos _ => true | _ => false end.
+
+Definition projNpos x := match x with Npos p => p | N0 => xH end.
+
+Definition pred_double x :=
+  match x with N0 => N0 | Npos p => Npos (Pos.pred_double p) end.
+
+(* N.to_nat is not used because it is defined with Pos.to_nat, which is
+   propositionally but not definitionally equal to val. *)
+Definition N_val x := match x with N0 => 0 | Npos p => val p end.
+
+(* N.of_nat is not used because it is defined with Pos.of_succ_nat, so
+   N.of_nat (S n) does not reduce to N.succ (N.of_nat n). *)
+Fixpoint N_of_nat n :=
+  match n with O => N0 | S n => N.succ (N_of_nat n) end.
+
+Definition mask' := {| type := Pos.mask; el := Pos.IsNul |}.
+Canonical mask'.
+
+Definition mask_to_N m :=
+  match m with Pos.IsPos p => Npos p | _ => N0 end.
 
 (* Z *)
 
