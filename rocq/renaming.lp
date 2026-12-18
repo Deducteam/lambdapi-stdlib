@@ -149,6 +149,7 @@ builtin "negtop" ≔ {|¬⊤|};
 builtin "negboteqneg" ≔ {|¬⊥=neg|};
 builtin "negbot" ≔ {|¬⊥|};
 builtin "epsilone" ≔ {|εₑ|};
+builtin "epsilonₚe" ≔ {|εₚₑ|};
 builtin "eta_dprod" ≔ {|η_dprod|};
 builtin "eta_subset" ≔ {|η_subset|};
 builtin "eta_sum" ≔ {|η_sum|};

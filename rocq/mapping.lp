@@ -30,6 +30,10 @@ builtin "mono_scheme" ≔ Polymorphism.{|↑|};
 builtin "forall_scheme" ≔ Polymorphism.{|∀ₛ|};
 builtin "forall_prop" ≔ Polymorphism.{|∀ₚ|};
 
+// Type-level choice
+builtin "type_epsilon" ≔ TypeEpsilon.{|εₚ|};
+builtin "type_epsilon_spec" ≔ TypeEpsilon.{|εₚᵢ|};
+
 // Prod
 builtin "prod" ≔ Prod.Prod;
 builtin "prod" ≔ Prod.{|×|};
