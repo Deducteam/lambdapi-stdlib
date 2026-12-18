@@ -25,6 +25,17 @@ builtin "LP.or_inl" ≔ Prop.{|∨ᵢ₁|};
 builtin "LP.or_inr" ≔ Prop.{|∨ᵢ₂|};
 builtin "LP.or_elim" ≔ Prop.{|∨ₑ|};
 
+// Poly
+builtin "LP.Scheme" ≔ Poly.Scheme;
+builtin "LP.scheme_type" ≔ Poly.{|τₛ|};
+builtin "LP.mono_scheme" ≔ Poly.{|↑|};
+builtin "LP.forall_scheme" ≔ Poly.{|∀ₛ|};
+builtin "LP.forall_prop" ≔ Poly.{|∀ₚ|};
+
+// PolyEpsilon
+builtin "LP.type_epsilon" ≔ PolyEpsilon.{|εₚ|};
+builtin "LP.type_epsilon_spec" ≔ PolyEpsilon.{|εₚᵢ|};
+
 // FOL
 builtin "LP.all" ≔ FOL.{|∀|};
 builtin "LP.ex" ≔ FOL.{|∃|};

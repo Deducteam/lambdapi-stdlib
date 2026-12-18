@@ -18,6 +18,41 @@ abbrev Prf (p : Prop) : Prop := p
 
 abbrev imp (p q : Prop) : Prop := p → q
 
+/-! Poly -/
+
+-- Lean has no cumulative universes. Infer the scheme universe from the
+-- monotype embedding and type quantification.
+universe u
+abbrev Scheme := Type u
+abbrev scheme_type (s : Scheme.{u}) : Type u := s
+abbrev mono_scheme (a : Type) : Scheme.{0} := a
+abbrev forall_scheme (s : Type → Scheme.{u}) : Scheme.{max 1 u} :=
+  ∀ (a : Type) [Nonempty a], s a
+abbrev forall_prop (p : Type → Prop) : Prop :=
+  ∀ (a : Type) [Nonempty a], p a
+
+/-! PolyEpsilon -/
+
+-- Select a nonempty monotype, in accordance with the Lean Set encoding.
+private noncomputable def type_epsilon_witness (p : Type → Prop) : NonemptyType :=
+  @Classical.epsilon NonemptyType ⟨⟨Nat, inferInstance⟩⟩ (fun a => p a.val)
+
+noncomputable def type_epsilon (p : Type → Prop) : Type :=
+  (type_epsilon_witness p).val
+
+instance (p : Type → Prop) : Nonempty (type_epsilon p) :=
+  (type_epsilon_witness p).property
+
+theorem type_epsilon_spec (p : Type → Prop) (h : ¬ forall_prop (fun a => ¬ p a)) :
+    p (type_epsilon p) := by
+  have hw : ∃ a : NonemptyType, p a.val := by
+    apply Classical.byContradiction
+    intro hn
+    apply h
+    intro a ha hp
+    exact hn ⟨⟨a, ha⟩, hp⟩
+  exact Classical.epsilon_spec hw
+
 /-! FOL -/
 
 abbrev all (a : Type) (p : a → Prop) : Prop := ∀ x, p x
