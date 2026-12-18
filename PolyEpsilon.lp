@@ -1,4 +1,4 @@
-require open Stdlib.Polymorphism;
+require open Stdlib.Poly;
 
 symbol εₚ : (Set → Prop) → Set;
 symbol εₚᵢ (q : Set → Prop) : π (¬ (`∀ₚ a, ¬ (q a))) → π (q (εₚ q));

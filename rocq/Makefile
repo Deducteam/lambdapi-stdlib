@@ -156,16 +156,3 @@ clean-vo:
 
 .PHONY: clean
 clean: clean-lp
-
-##############################################################################
-# Install native modules and the files needed by downstream LP/DK export.
-
-ROCQ ?= rocq
-COQLIBINSTALL ?= $(shell $(ROCQ) c -where)/user-contrib
-
-.PHONY: install
-install: default
-	lambdapi check -c -v 0 $(LPFILES)
-	$(MAKE) -f rocq.mk install COQLIBINSTALL="$(COQLIBINSTALL)"
-	install -d "$(COQLIBINSTALL)/Lambdapi"
-	cp -p lambdapi.pkg $(LPFILES) $(LPFILES:%.lp=%.lpo) $(DKFILES) encoding.lp mapping.lp renaming.lp renaming renaming.sed "$(COQLIBINSTALL)/Lambdapi/"
