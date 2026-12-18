@@ -28,12 +28,7 @@ clean:
 .PHONY: install
 install: lambdapi.pkg $(LP) $(LPO)
 	@echo lambdapi install ...
-	@set -e; \
-	 staging=$$(mktemp -d); \
-	 trap 'rm -rf "$$staging"' EXIT; \
-	 cp -p lambdapi.pkg $(LP) $(LPO) "$$staging/"; \
-	 cd "$$staging"; \
-	 lambdapi install
+	@lambdapi install $^
 
 .PHONY: uninstall
 uninstall: lambdapi.pkg
