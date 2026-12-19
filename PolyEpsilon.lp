@@ -1,3 +1,5 @@
+// Hilbert choice operator on types
+
 require open Stdlib.Poly;
 
 symbol εₚ : (Set → Prop) → Set;
