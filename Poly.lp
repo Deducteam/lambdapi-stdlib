@@ -1,3 +1,5 @@
+// rank-1 predicative polymorphism
+
 // Prenex predicative polymorphism from Blanqui et al.,
 // A modular construction of type theories, §§3.17–3.18 (arXiv:2111.00543).
 
