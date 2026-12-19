@@ -27,14 +27,14 @@ builtin "LP.or_elim" ≔ Prop.{|∨ₑ|};
 
 // Poly
 builtin "LP.Scheme" ≔ Poly.Scheme;
-builtin "LP.scheme_type" ≔ Poly.{|τₛ|};
-builtin "LP.mono_scheme" ≔ Poly.{|↑|};
-builtin "LP.forall_scheme" ≔ Poly.{|∀ₛ|};
-builtin "LP.forall_prop" ≔ Poly.{|∀ₚ|};
+builtin "LP.Els" ≔ Poly.{|τₛ|};
+builtin "LP.mono" ≔ Poly.{|↑|};
+builtin "LP.poly" ≔ Poly.{|∀ₛ|};
+builtin "LP.forall_set" ≔ Poly.{|∀ₚ|};
 
 // PolyEpsilon
-builtin "LP.type_epsilon" ≔ PolyEpsilon.{|εₚ|};
-builtin "LP.type_epsilon_spec" ≔ PolyEpsilon.{|εₚᵢ|};
+builtin "LP.poly_eps" ≔ PolyEpsilon.{|εₚ|};
+builtin "LP.poly_eps_spec" ≔ PolyEpsilon.{|εₚᵢ|};
 
 // FOL
 builtin "LP.all" ≔ FOL.{|∀|};
