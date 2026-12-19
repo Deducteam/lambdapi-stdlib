@@ -21,7 +21,7 @@
 - `Nat`: unary natural numbers
 - `Option`: option type
 - `Poly`: rank-1 predicative polymorphism
-- `PolyEpsilon`: Hilbert choice operator on types
+- `PolyEpsilon`: Hilbert choice operator on sets
 - `Pos`: positive binary integers
 - `Prod`: Cartesian product
 - `Prop`: propositional logic
