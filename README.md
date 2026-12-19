@@ -12,7 +12,7 @@
 - `Eq`: polymorphic Leibniz equality
 - `ExtraRules`: additional rewrite rules derived from proved equalities
 - `FOL`: polymorphic first-order logic
-- `FunExt`: require open Stdlib.Eq Stdlib.HOL;
+- `FunExt`: functional extensionality
 - `HOL`: higher-order logic
 - `Impred`: impredicativity (quantification on propositions)
 - `List`: polymorphic lists
@@ -20,6 +20,8 @@
 - `NaryFun`: n-ary functions and relations
 - `Nat`: unary natural numbers
 - `Option`: option type
+- `Poly`: rank-1 predicative polymorphism
+- `PolyEpsilon`: Hilbert choice operator on sets
 - `Pos`: positive binary integers
 - `Prod`: Cartesian product
 - `Prop`: propositional logic

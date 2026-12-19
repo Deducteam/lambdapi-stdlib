@@ -23,6 +23,17 @@ builtin "Type'" ≔ Sets.Set;
 builtin "nat" ≔ Sets.{|ι|};
 builtin "el" ≔ Sets.el;
 
+// Poly
+builtin "Scheme" ≔ Poly.Scheme;
+builtin "Els" ≔ Poly.{|τₛ|};
+builtin "mono" ≔ Poly.{|↑|};
+builtin "poly" ≔ Poly.{|∀ₛ|};
+builtin "forall_set" ≔ Poly.{|∀ₚ|};
+
+// PolyEpsilon
+builtin "poly_eps" ≔ PolyEpsilon.{|εₚ|};
+builtin "poly_eps_spec" ≔ PolyEpsilon.{|εₚᵢ|};
+
 // Prod
 builtin "prod" ≔ Prod.Prod;
 builtin "prod" ≔ Prod.{|×|};

@@ -18,6 +18,33 @@ abbrev Prf (p : Prop) : Prop := p
 
 abbrev imp (p q : Prop) : Prop := p → q
 
+/-! Poly -/
+
+abbrev Scheme := Type 1
+abbrev Els (s : Scheme) : Type 1 := s
+abbrev mono (a : Type) : Scheme := ULift.{1,0} a
+abbrev poly (s : Type → Scheme) : Scheme := ∀ (a : Type) [Nonempty a], s a
+abbrev forall_set (p : Type → Prop) : Prop := ∀ (a : Type) [Nonempty a], p a
+
+/-! PolyEpsilon -/
+
+private noncomputable def nonempty_poly_eps (p : Type → Prop) : NonemptyType :=
+  @Classical.epsilon NonemptyType ⟨⟨Nat, inferInstance⟩⟩ (fun a => p a.val)
+
+noncomputable def poly_eps (p : Type → Prop) : Type := (nonempty_poly_eps p).val
+
+instance (p : Type → Prop) : Nonempty (poly_eps p) := (nonempty_poly_eps p).property
+
+theorem poly_eps_spec (p : Type → Prop) (h : ¬ forall_set (fun a => ¬ p a)) :
+    p (poly_eps p) := by
+  have hw : ∃ a : NonemptyType, p a.val := by
+    apply Classical.byContradiction
+    intro hn
+    apply h
+    intro a ha hp
+    exact hn ⟨⟨a, ha⟩, hp⟩
+  exact Classical.epsilon_spec hw
+
 /-! FOL -/
 
 abbrev all (a : Type) (p : a → Prop) : Prop := ∀ x, p x
