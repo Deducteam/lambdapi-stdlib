@@ -1,4 +1,4 @@
-// Hilbert choice operator on types
+// Hilbert choice operator on sets
 
 require open Stdlib.Poly;
 
