@@ -18,22 +18,20 @@ Proof. intros [h|h] pr qr; auto. Qed.
 
 Record Type' := { type :> Type; el : type }.
 
-(* Polymorphism: schemes are native types in a universe above monotypes. *)
+(* Poly *)
 
 Definition Scheme := Type.
-Definition scheme_type (s : Scheme) : Type := s.
-Definition mono_scheme (a : Type') : Scheme := type a.
-Definition forall_scheme (s : Type' -> Scheme) : Scheme := forall a : Type', s a.
-Definition forall_prop (p : Type' -> Prop) : Prop := forall a : Type', p a.
+Definition Els (s : Scheme) : Type := s.
+Definition mono (a : Type') : Scheme := type a.
+Definition poly (s : Type' -> Scheme) : Scheme := forall a : Type', s a.
+Definition forall_set (p : Type' -> Prop) : Prop := forall a : Type', p a.
 
-(* Choice over inhabited monotypes, using Rocq's existing classical epsilon. *)
-Definition type_epsilon (p : Type' -> Prop) : Type' :=
+Definition poly_eps (p : Type' -> Prop) : Type' :=
   epsilon (inhabits {| type := bool; el := true |}) p.
 
-Lemma type_epsilon_spec (p : Type' -> Prop) :
-  (~ forall a, ~ p a) -> p (type_epsilon p).
+Lemma poly_eps_spec (p : Type' -> Prop) : (~ forall a, ~ p a) -> p (poly_eps p).
 Proof.
-  intro h; unfold type_epsilon; apply epsilon_spec; apply NNPP; intro no_witness.
+  intro h; unfold poly_eps; apply epsilon_spec; apply NNPP; intro no_witness.
   apply h; intros a pa; apply no_witness; exists a; exact pa.
 Qed.
 

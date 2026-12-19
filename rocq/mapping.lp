@@ -25,14 +25,14 @@ builtin "el" ≔ Sets.el;
 
 // Poly
 builtin "Scheme" ≔ Poly.Scheme;
-builtin "scheme_type" ≔ Poly.{|τₛ|};
-builtin "mono_scheme" ≔ Poly.{|↑|};
-builtin "forall_scheme" ≔ Poly.{|∀ₛ|};
-builtin "forall_prop" ≔ Poly.{|∀ₚ|};
+builtin "Els" ≔ Poly.{|τₛ|};
+builtin "mono" ≔ Poly.{|↑|};
+builtin "poly" ≔ Poly.{|∀ₛ|};
+builtin "forall_set" ≔ Poly.{|∀ₚ|};
 
-// Type-level choice
-builtin "type_epsilon" ≔ PolyEpsilon.{|εₚ|};
-builtin "type_epsilon_spec" ≔ PolyEpsilon.{|εₚᵢ|};
+// PolyEpsilon
+builtin "poly_eps" ≔ PolyEpsilon.{|εₚ|};
+builtin "poly_eps_spec" ≔ PolyEpsilon.{|εₚᵢ|};
 
 // Prod
 builtin "prod" ≔ Prod.Prod;
