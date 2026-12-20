@@ -36,7 +36,7 @@ builtin "imp" ≔ ⇒;
 
 rule π ($p ⇒ $q) ↪ π $p → π $q;
 
-opaque symbol fold_⇒ [p q] : π (p ⇒ q) → π p → π q ≔
+opaque symbol ⇒ₑ [p q] : π (p ⇒ q) → π p → π q ≔
 begin
   assume p q pq h; apply pq h;
 end;
