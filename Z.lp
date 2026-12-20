@@ -1038,7 +1038,7 @@ begin
    { refine ≤_compat_≤ (z - y) (y - x) _ _
       { rewrite left -_same y; refine ≤_compat_add y z (— y) _; refine lyz }
       { rewrite left -_same x; refine ≤_compat_add x y (— x) _; refine lxy } } ;
-   generalize H; refine fold_⇒ _;
+   generalize H; refine ⇒ₑ _;
    rewrite +_assoc; rewrite left +_assoc (— y) y (— x);
    rewrite .[— y + y] +_com; rewrite -_same;
    refine (λ p : π ((Z0 ≤ (z + — x)) ⇒ (x ≤ z)), p) _;
@@ -1053,7 +1053,7 @@ begin
    { rewrite +_com; apply <_compat_≤ (y - x) (z - y)
       { rewrite left -_same x; refine <_compat_add x y (— x) _; refine lxy }
       { rewrite left -_same y; refine ≤_compat_add y z (— y) _; refine lyz } } ;
-  generalize H; refine fold_⇒ _;
+  generalize H; refine ⇒ₑ _;
   rewrite +_assoc; rewrite left +_assoc (— y) y (— x);
   rewrite .[— y + y] +_com; rewrite -_same;
   rewrite left .[in x < z] simpl_inv_right z x;
@@ -1067,7 +1067,7 @@ begin
   { apply <_compat_≤ (z - y) (y - x)
      { rewrite left -_same y; refine <_compat_add y z (— y) _; refine lyz }
      { rewrite left -_same x; refine ≤_compat_add x y (— x) _; refine lxy } };
-  generalize H; refine fold_⇒ _;
+  generalize H; refine ⇒ₑ _;
   rewrite +_assoc; rewrite left +_assoc (— y) y (— x);
   rewrite .[— y + y] +_com; rewrite -_same;
   rewrite left .[in x < z] simpl_inv_right z x;

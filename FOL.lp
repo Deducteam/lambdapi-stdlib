@@ -26,8 +26,6 @@ symbol ∃ₑ [a p] : π (`∃ x, p x) → Π [q], (Π x:τ a, π (p x) → π q
 
 rule ∃ₑ (∃ᵢ $x $px) $f ↪ $f $x $px;
 
-// properties
-
 opaque symbol ¬∃ [a] p : π (¬ (`∃ x, p x) ⇒ `∀ x : τ a, ¬ (p x)) ≔
 begin
 assume a p not_ex_p x px; apply not_ex_p; apply ∃ᵢ x px
