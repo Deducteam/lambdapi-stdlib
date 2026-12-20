@@ -1,0 +1,31 @@
+#!/bin/bash
+
+# replace the first list of items of README.md by the output of ./summary
+
+set -euo pipefail
+
+cd "$(dirname "$0")"
+
+items=$(mktemp)
+readme=$(mktemp)
+trap 'rm -f "$items" "$readme"' EXIT
+
+./summary > "$items"
+
+# state: 0 = before the list, 1 = in the list, 2 = after the list
+awk -v items="$items" '
+  state == 0 && /^- / {
+    while ((getline line < items) > 0) print line
+    state = 1
+  }
+  state == 1 && /^- / { next }
+  state == 1 { state = 2 }
+  { print }
+  END { if (state == 0) exit 1 }
+' README.md > "$readme" || {
+  echo "$0: no list of items found in README.md" >&2
+  exit 1
+}
+
+# use cat instead of mv to preserve the permissions of README.md
+cat "$readme" > README.md
