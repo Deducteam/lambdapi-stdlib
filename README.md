@@ -1,6 +1,7 @@
 [Lambdapi](https://github.com/Deducteam/lambdapi) Standard library
 ==================================================================
 
+- `BHK`: proof of natural deduction rules from the BHK interpretation of connectives
 - `Bool`: booleans
 - `Classic`: classical logic
 - `Comp`: comparison datatype
