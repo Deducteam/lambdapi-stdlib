@@ -8,6 +8,7 @@
 - `Conj`: varyadic conjunction
 - `Coprod`: disjoint sum
 - `DepProd`: dependent pairs
+- `Diaconescu`: proof of excluded middle from choice
 - `Disj`: varyadic disjunction
 - `Epsilon`: Hilbert choice operator
 - `Eq`: polymorphic Leibniz equality
