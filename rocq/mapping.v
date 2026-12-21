@@ -18,23 +18,6 @@ Proof. intros [h|h] pr qr; auto. Qed.
 
 Record Type' := { type :> Type; el : type }.
 
-(* Poly *)
-
-Definition Scheme := Type.
-Definition Els (s : Scheme) : Type := s.
-Definition mono (a : Type') : Scheme := type a.
-Definition poly (s : Type' -> Scheme) : Scheme := forall a : Type', s a.
-Definition forall_set (p : Type' -> Prop) : Prop := forall a : Type', p a.
-
-Definition poly_eps (p : Type' -> Prop) : Type' :=
-  epsilon (inhabits {| type := bool; el := true |}) p.
-
-Lemma poly_eps_spec (p : Type' -> Prop) : (~ forall a, ~ p a) -> p (poly_eps p).
-Proof.
-  intro h; unfold poly_eps; apply epsilon_spec; apply NNPP; intro no_witness.
-  apply h; intros a pa; apply no_witness; exists a; exact pa.
-Qed.
-
 (* FOL *)
 
 Definition all {a : Type'} (P: a -> Prop) : Prop := forall x:a, P x.
@@ -62,11 +45,29 @@ Definition neq {a : Type'} (x y : a) := ~ (x = y).
 
 (* Bool *)
 
-Definition bool' := {| type := bool ; el := true|}.
+Definition bool' := {| type := bool ; el := true |}.
 Canonical bool'.
 
 (* Not mapped to bool_rect because its arguments are in a different order. *)
 Definition if' (b : bool) {a : Type'} (e1 : a) (e2 : a) := if b then e1 else e2.
+
+(* Poly *)
+
+Definition mono (a : Type') : Type := type a.
+
+Definition poly (s : Type' -> Type) : Type := forall a : Type', s a.
+
+Definition forall_set (p : Type' -> Prop) : Prop := forall a : Type', p a.
+
+(* PolyEpsilon *)
+
+Definition poly_eps (p : Type' -> Prop) : Type' := epsilon (inhabits bool') p.
+
+Lemma poly_eps_spec (p : Type' -> Prop) : (~ forall a, ~ p a) -> p (poly_eps p).
+Proof.
+  intro h; unfold poly_eps; apply epsilon_spec; apply NNPP; intro no_witness.
+  apply h; intros a pa; apply no_witness; exists a; exact pa.
+Qed.
 
 (* Comp *)
 
@@ -765,3 +766,11 @@ Proof.
   unfold int_class_add. rewrite (Nat.add_comm (fst y)).
   rewrite (Nat.add_comm (snd y)). reflexivity.
 Qed.
+
+(* BHK *)
+
+Definition BHK_True := forall r:Prop, r -> r.
+Definition BHK_False := forall r:Prop, r.
+Definition BHK_and (p q:Prop) := forall r:Prop, (p -> q -> r) -> r.
+Definition BHK_or (p q:Prop) := forall r:Prop, (p -> r) -> (q -> r) -> r.
+Definition BHK_ex (a:Type) (p:a -> Prop) := forall r:Prop, (forall x, p x -> r) -> r.
