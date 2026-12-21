@@ -19,38 +19,11 @@ instance (a : NonemptyType) : Nonempty a := a.property
 instance (a : Type) [h : Nonempty a] : CoeDep Type a NonemptyType :=
   ⟨⟨a, h⟩⟩
 
-abbrev El (a : NonemptyType) : Type := a
-
 noncomputable def el (a : NonemptyType) : a := Classical.choice a.property
 
 /-! Prop -/
 
-abbrev Prf (p : Prop) : Prop := p
-
 abbrev imp (p q : Prop) : Prop := p → q
-
-/-! Poly -/
-
-abbrev Scheme := Type 1
-abbrev Els (s : Scheme) : Type 1 := s
-abbrev mono (a : NonemptyType) : Scheme := ULift.{1,0} a
-abbrev poly (s : NonemptyType → Scheme) : Scheme := ∀ a : NonemptyType, s a
-abbrev forall_set (p : NonemptyType → Prop) : Prop := ∀ a : NonemptyType, p a
-
-/-! PolyEpsilon -/
-
-noncomputable def poly_eps (p : NonemptyType → Prop) : NonemptyType :=
-  Classical.epsilon p
-
-theorem poly_eps_spec (p : NonemptyType → Prop)
-    (h : ¬ forall_set (fun a => ¬ p a)) : p (poly_eps p) := by
-  have hw : ∃ a : NonemptyType, p a := by
-    apply Classical.byContradiction
-    intro hn
-    apply h
-    intro a hp
-    exact hn ⟨a, hp⟩
-  exact Classical.epsilon_spec hw
 
 /-! FOL -/
 
@@ -81,6 +54,29 @@ theorem feq (a b : NonemptyType) (f : a → b) (x y : a) (h : x = y) :
 
 theorem ind_eq (a : NonemptyType) (x y : a) (h : x = y) (p : a → Prop)
     (hy : p y) : p x := h ▸ hy
+
+/-! Poly -/
+
+abbrev Scheme := Type 1
+abbrev Els (s : Scheme) : Type 1 := s
+abbrev mono (a : NonemptyType) : Scheme := ULift.{1,0} a
+abbrev poly (s : NonemptyType → Scheme) : Scheme := ∀ a : NonemptyType, s a
+abbrev forall_set (p : NonemptyType → Prop) : Prop := ∀ a : NonemptyType, p a
+
+/-! PolyEpsilon -/
+
+noncomputable def poly_eps (p : NonemptyType → Prop) : NonemptyType :=
+  Classical.epsilon p
+
+theorem poly_eps_spec (p : NonemptyType → Prop)
+    (h : ¬ forall_set (fun a => ¬ p a)) : p (poly_eps p) := by
+  have hw : ∃ a : NonemptyType, p a := by
+    apply Classical.byContradiction
+    intro hn
+    apply h
+    intro a hp
+    exact hn ⟨a, hp⟩
+  exact Classical.epsilon_spec hw
 
 /-! Bool -/
 
