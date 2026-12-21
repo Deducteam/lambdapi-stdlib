@@ -1,7 +1,17 @@
 on:
   pull_request:
     types: [opened, synchronize, reopened]
+    paths:
+      - '.github/workflows/main.yml'
+      - '*.lp'
+      - 'lambdapi.pkg'
+      - 'Makefile'
   push:
+    paths:
+      - '.github/workflows/main.yml'
+      - '*.lp'
+      - 'lambdapi.pkg'
+      - 'Makefile'
   workflow_dispatch:
 
 jobs:
