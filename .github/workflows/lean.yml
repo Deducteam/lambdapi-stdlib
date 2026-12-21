@@ -31,9 +31,11 @@ jobs:
         with:
           ocaml-compiler: 5.5.2
 
-      - name: Install lambdapi development version
+      # https://github.com/Deducteam/lambdapi/pull/1641
+      - name: Install lambdapi from PR 1641
         run: |
-          opam pin -n --dev-repo lambdapi
+          opam pin -n lambdapi \
+            git+https://github.com/fblanqui/lambdapi.git#remove_nonempty
           opam install lambdapi
 
       # the lean version is given by lean/lean-toolchain
