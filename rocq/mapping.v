@@ -53,8 +53,6 @@ Definition if' (b : bool) {a : Type'} (e1 : a) (e2 : a) := if b then e1 else e2.
 
 (* Poly *)
 
-Definition mono (a : Type') : Type := type a.
-
 Definition poly (s : Type' -> Type) : Type := forall a : Type', s a.
 
 Definition forall_set (p : Type' -> Prop) : Prop := forall a : Type', p a.
