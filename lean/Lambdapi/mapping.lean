@@ -796,6 +796,7 @@ inductive Tactic : Type 1
   | tac_symmetry : Tactic
   | tac_try : Tactic → Tactic
   | tac_why3 : Tactic
+  | tac_with_goal : (l : L) → (U l → Tactic) → Tactic
 
 def times : Nat → Tactic → Tactic
   | .zero, _ => .tac_try .tac_fail
