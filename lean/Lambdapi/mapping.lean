@@ -1039,6 +1039,14 @@ def nquant (q : (a : NonemptyType) → (a → Prop) → Prop) :
   | _, .vnil, p => p
   | _, .vcons t n ts, p => q t (fun x => nquant q n ts (p x))
 
+/-! BHK -/
+
+def BHK_True := ∀ r:Prop, r -> r
+def BHK_False := ∀ r:Prop, r
+def BHK_and (p q:Prop) := ∀ r:Prop, (p -> q -> r) -> r
+def BHK_or (p q:Prop) := ∀ r:Prop, (p -> r) -> (q -> r) -> r
+def BHK_ex (a:NonemptyType) (p:a -> Prop) := ∀ r:Prop, (∀ x, p x -> r) -> r
+
 /-! Versions with explicit arguments of Lean functions having implicit
 arguments (mapping a Lambdapi symbol to @f would prevent Lean from
 inserting implicit lambdas). -/
