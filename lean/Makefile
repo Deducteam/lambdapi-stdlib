@@ -40,7 +40,7 @@ lambdapi.pkg: ../lambdapi.pkg
 
 %.lp: ../%.lp
 	@echo patch $< into $@ ...
-	sed -e 's/ Stdlib\./ Lambdapi./g' -e 's/^opaque //' $< > $@
+	sed -e 's/ Stdlib\./ Lambdapi./g' -e '/^opaque \\w;/d' -e 's/^opaque symbol /symbol /' $< > $@
 
 KEEP := encoding mapping renaming
 EXCEPT := $(KEEP:%=-a ! -name %.lp)
@@ -119,9 +119,12 @@ PATCH := sed -e '/^set_option linter.style.header false/d' \
 	-e '/^set_option linter.style.longLine false/d' \
 	-e '/^set_option linter.style.nameCheck false/d'
 
+Lambdapi/%.lean: USE_NOTATIONS = --use-notations
+Lambdapi/BHK.lean: USE_NOTATIONS =
+
 Lambdapi/%.lean: encoding.lp mapping.lp renaming.lp %.dk
 	@echo lambdapi export -o stt_lean $*.dk > $@
-	@$(EXPORT) --requiring Lambdapi.mapping --use-notations --renaming renaming.lp $*.dk | $(PATCH) > $@ || (rm -f $@; exit 1)
+	@$(EXPORT) --requiring Lambdapi.mapping $(USE_NOTATIONS) --renaming renaming.lp $*.dk | $(PATCH) > $@ || (rm -f $@; exit 1)
 
 .PHONY: clean-lean
 clean-lean: clean-olean
