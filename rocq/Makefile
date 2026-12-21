@@ -40,7 +40,7 @@ lp: lambdapi.pkg $(LPFILES)
 lambdapi.pkg: ../lambdapi.pkg
 	sed -e 's/Stdlib/Lambdapi/' $< > $@
 
-SED := sed -e 's/^opaque //' -e 's/ Stdlib\./ Lambdapi./g'
+SED := sed -e 's/ Stdlib\./ Lambdapi./g' -e '/^opaque \\w;/d' -e 's/^opaque symbol /symbol /'
 
 Sets.lp: ../Set.lp
 	$(SED) $< > $@
@@ -124,9 +124,12 @@ VFILES := $(DKFILES:%.dk=%.v)
 .PHONY: v
 v: $(VFILES)
 
+%.v: USE_NOTATIONS = --use-notations
+BHK.v: USE_NOTATIONS =
+
 %.v: encoding.lp mapping.lp renaming.lp %.dk
 	@echo lambdapi export -o stt_rocq $*.dk > $@
-	@$(EXPORT) --requiring Lambdapi.mapping --use-notations --renaming renaming.lp $*.dk > $@ || (rm -f $@; exit 1)
+	@$(EXPORT) --requiring Lambdapi.mapping $(USE_NOTATIONS) --renaming renaming.lp $*.dk > $@ || (rm -f $@; exit 1)
 
 .PHONY: clean-v
 clean-v: clean-vo

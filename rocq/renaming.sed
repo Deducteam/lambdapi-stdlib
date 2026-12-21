@@ -26,6 +26,7 @@ s/⤳/arrow/g
 s/≠/neq/g
 s/ᵢ/i/g
 s/ₑ/e/g
+s/ₚ/p/g
 s/₁/1/g
 s/₂/2/g
 s/ₙ/n/g
