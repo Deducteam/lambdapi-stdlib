@@ -1,0 +1,57 @@
+name: rocq
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - '*.lp'
+      - 'lambdapi.pkg'
+      - '.github/workflows/rocq.yml'
+      - 'rocq/**'
+      - '!rocq/README.md'
+  push:
+    paths:
+      - '*.lp'
+      - 'lambdapi.pkg'
+      - '.github/workflows/rocq.yml'
+      - 'rocq/**'
+      - '!rocq/README.md'
+  workflow_dispatch:
+
+jobs:
+  rocq:
+    strategy:
+      fail-fast: false
+      matrix:
+        ocaml-version: [5.5.2]
+        rocq-core-version: [9.3.1]
+        rocq-stdlib-version: [9.2.0]
+        dedukti-version: [2.7]
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out library
+        uses: actions/checkout@v7
+
+      - name: Install ocaml and opam
+        uses: ocaml/setup-ocaml@v3
+        with:
+          ocaml-compiler: ${{ matrix.ocaml-version }}
+
+      - name: Install lambdapi development version
+        run: |
+          opam pin -n --dev-repo lambdapi
+          opam install lambdapi
+
+      - name: Install dedukti and rocq
+        run: |
+          opam install dedukti.${{ matrix.dedukti-version }} \
+            rocq-core.${{ matrix.rocq-core-version }} \
+            rocq-stdlib.${{ matrix.rocq-stdlib-version }}
+
+      - name: Translate library to rocq and check it
+        run: |
+          eval $(opam env)
+          cd rocq
+          make
