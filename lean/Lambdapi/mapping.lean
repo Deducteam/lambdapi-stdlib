@@ -6,6 +6,7 @@ mapped to it (see the rewrite rules in the corresponding Lambdapi file).
 
 namespace LP
 
+/- ------------------------------------------------------------------------ -/
 /-! Set -/
 
 /-- Lambdapi's Set is mapped to NonemptyType. A nonempty type is used as a
@@ -21,10 +22,31 @@ instance (a : Type) [h : Nonempty a] : CoeDep Type a NonemptyType :=
 
 noncomputable def el (a : NonemptyType) : a := Classical.choice a.property
 
+/- ------------------------------------------------------------------------ -/
 /-! Prop -/
 
 abbrev imp (p q : Prop) : Prop := p → q
 
+/- Versions with explicit arguments of Lean functions having implicit
+arguments (mapping a Lambdapi symbol to @f would prevent Lean from
+inserting implicit lambdas). -/
+
+theorem false_elim (p : Prop) (h : False) : p := h.elim
+
+theorem and_intro (p q : Prop) (hp : p) (hq : q) : p ∧ q := ⟨hp, hq⟩
+
+theorem and_left (p q : Prop) (h : p ∧ q) : p := h.1
+
+theorem and_right (p q : Prop) (h : p ∧ q) : q := h.2
+
+theorem or_inl (p q : Prop) (h : p) : p ∨ q := .inl h
+
+theorem or_inr (p q : Prop) (h : q) : p ∨ q := .inr h
+
+theorem or_elim (p q r : Prop) (h : p ∨ q) (f : p → r) (g : q → r) : r :=
+  h.elim f g
+
+/- ------------------------------------------------------------------------ -/
 /-! FOL -/
 
 abbrev all (a : NonemptyType) (p : a → Prop) : Prop := ∀ x, p x
@@ -37,6 +59,7 @@ theorem ex_intro (a : NonemptyType) (p : a → Prop) (x : a) (h : p x) :
 theorem ex_elim (a : NonemptyType) (p : a → Prop) (h : ex a p)
     (q : Prop) (f : ∀ x, p x → q) : q := Exists.elim h f
 
+/- ------------------------------------------------------------------------ -/
 /-! HOL -/
 
 abbrev arrow (a b : NonemptyType) : NonemptyType := ⟨a → b, inferInstance⟩
@@ -44,7 +67,10 @@ abbrev arrow (a b : NonemptyType) : NonemptyType := ⟨a → b, inferInstance⟩
 abbrev arrowd (a : NonemptyType) (b : a → NonemptyType) : NonemptyType :=
   ⟨(x : a) → b x, inferInstance⟩
 
+/- ------------------------------------------------------------------------ -/
 /-! Eq -/
+
+theorem eq_refl (a : NonemptyType) (x : a) : x = x := rfl
 
 abbrev eq (a : NonemptyType) (x y : a) : Prop := x = y
 
@@ -55,6 +81,7 @@ theorem feq (a b : NonemptyType) (f : a → b) (x y : a) (h : x = y) :
 theorem ind_eq (a : NonemptyType) (x y : a) (h : x = y) (p : a → Prop)
     (hy : p y) : p x := h ▸ hy
 
+/- ------------------------------------------------------------------------ -/
 /-! Poly -/
 
 abbrev Scheme := Type 1
@@ -63,6 +90,7 @@ abbrev mono (a : NonemptyType) : Scheme := ULift.{1,0} a
 abbrev poly (s : NonemptyType → Scheme) : Scheme := ∀ a : NonemptyType, s a
 abbrev forall_set (p : NonemptyType → Prop) : Prop := ∀ a : NonemptyType, p a
 
+/- ------------------------------------------------------------------------ -/
 /-! PolyEpsilon -/
 
 noncomputable def poly_eps (p : NonemptyType → Prop) : NonemptyType :=
@@ -78,6 +106,7 @@ theorem poly_eps_spec (p : NonemptyType → Prop)
     exact hn ⟨a, hp⟩
   exact Classical.epsilon_spec hw
 
+/- ------------------------------------------------------------------------ -/
 /-! Bool -/
 
 theorem ind_Bool (p : Bool → Prop) (ht : p true) (hf : p false) :
@@ -97,6 +126,7 @@ def bool_if : Bool → (a : NonemptyType) → a → a → a
   | true, _, x, _ => x
   | false, _, _, y => y
 
+/- ------------------------------------------------------------------------ -/
 /-! Comp -/
 
 theorem ind_Comp (p : Ordering → Prop) (he : p .eq) (hl : p .lt)
@@ -140,7 +170,13 @@ def case_Comp (a : NonemptyType) : Ordering → a → a → a → a
   | .lt, _, x, _ => x
   | .gt, _, _, x => x
 
+/- ------------------------------------------------------------------------ -/
 /-! Nat -/
+
+theorem ind_Nat (p : Nat → Prop) (h0 : p .zero)
+    (hs : ∀ n, p n → p (.succ n)) : ∀ n, p n
+  | .zero => h0
+  | .succ n => hs n (ind_Nat p h0 hs n)
 
 def is0 : Nat → Bool
   | .zero => true
@@ -220,6 +256,7 @@ def testbit : Nat → Nat → Bool
   | a, .zero => !(even a)
   | a, .succ n => testbit (div2 a) n
 
+/- ------------------------------------------------------------------------ -/
 /-! Pos -/
 
 inductive Pos : Type
@@ -228,6 +265,12 @@ inductive Pos : Type
   | H : Pos
 
 instance : Nonempty Pos := ⟨.H⟩
+
+theorem ind_Pos (p : Pos → Prop) (hI : ∀ x, p x → p (.I x))
+    (hO : ∀ x, p x → p (.O x)) (hH : p .H) : ∀ x, p x
+  | .I x => hI x (ind_Pos p hI hO hH x)
+  | .O x => hO x (ind_Pos p hI hO hH x)
+  | .H => hH
 
 def isI : Pos → Bool
   | .I _ => true
@@ -311,6 +354,7 @@ def pmul : Pos → Pos → Pos
   | .O x, y => .O (pmul x y)
   | .H, y => y
 
+/- ------------------------------------------------------------------------ -/
 /-! Z -/
 
 inductive Z : Type
@@ -319,6 +363,12 @@ inductive Z : Type
   | Zneg : Pos → Z
 
 instance : Nonempty Z := ⟨.Z0⟩
+
+theorem ind_Z (p : Z → Prop) (h0 : p .Z0) (hp : ∀ x, p (.Zpos x))
+    (hn : ∀ x, p (.Zneg x)) : ∀ x, p x
+  | .Z0 => h0
+  | .Zpos x => hp x
+  | .Zneg x => hn x
 
 def isZ0 : Z → Bool
   | .Z0 => true
@@ -409,6 +459,7 @@ def zcmp : Z → Z → Ordering
   | .Zneg _, .Zpos _ => .lt
   | .Zneg p, .Zneg q => opp (compare_acc p .eq q)
 
+/- ------------------------------------------------------------------------ -/
 /-! N -/
 
 inductive N : Type
@@ -416,6 +467,11 @@ inductive N : Type
   | Npos : Pos → N
 
 instance : Nonempty N := ⟨.N0⟩
+
+theorem ind_N (p : N → Prop) (h0 : p .N0) (hp : ∀ x, p (.Npos x)) :
+    ∀ x, p x
+  | .N0 => h0
+  | .Npos x => hp x
 
 def isN0 : N → Bool
   | .N0 => true
@@ -480,6 +536,12 @@ inductive mask : Type
 
 instance : Nonempty mask := ⟨.IsNul⟩
 
+theorem ind_mask (p : mask → Prop) (h0 : p .IsNul)
+    (hp : ∀ x, p (.IsPos x)) (hn : p .IsNeg) : ∀ x, p x
+  | .IsNul => h0
+  | .IsPos x => hp x
+  | .IsNeg => hn
+
 def double_mask : mask → mask
   | .IsNul => .IsNul
   | .IsPos p => .IsPos (.O p)
@@ -540,7 +602,38 @@ def ncmp : N → N → Ordering
   | .Npos _, .N0 => .gt
   | .Npos p, .Npos q => compare_acc p .eq q
 
+/- ------------------------------------------------------------------------ -/
+/-! Option -/
+
+abbrev none (a : NonemptyType) : Option a := .none
+
+abbrev some (a : NonemptyType) (x : a) : Option a := .some x
+
+/- ------------------------------------------------------------------------ -/
+/-! Prod -/
+
+abbrev pair (a b : NonemptyType) (x : a) (y : b) : a × b := (x, y)
+
+theorem ind_Prod (a b : NonemptyType) (p : a × b → Prop)
+    (f : ∀ x y, p (pair a b x y)) : ∀ z, p z
+  | (x, y) => f x y
+
+abbrev fst (a b : NonemptyType) (z : a × b) : a := z.1
+
+abbrev snd (a b : NonemptyType) (z : a × b) : b := z.2
+
+/- ------------------------------------------------------------------------ -/
 /-! Coprod -/
+
+abbrev inl (a b : NonemptyType) (x : a) : Sum a b := .inl x
+
+abbrev inr (a b : NonemptyType) (y : b) : Sum a b := .inr y
+
+theorem ind_Sum (a b : NonemptyType) (p : Sum a b → Prop)
+    (f : ∀ x, p (inl a b x))
+    (g : ∀ y, p (inr a b y)) : ∀ z, p z
+  | .inl x => f x
+  | .inr y => g y
 
 def sum_case (a b c : NonemptyType) :
     Sum a b → (a → c) → (b → c) → c
@@ -551,7 +644,30 @@ def is_inl (a b : NonemptyType) : Sum a b → Prop
   | .inl _ => True
   | .inr _ => False
 
+/- ------------------------------------------------------------------------ -/
 /-! DepProd -/
+
+def DProd (a : NonemptyType) (p : a → NonemptyType) : Type :=
+  Sigma fun x => p x
+
+instance (a : NonemptyType) (p : a → NonemptyType) : Nonempty (DProd a p) :=
+  let x := Classical.choice a.property
+  ⟨⟨x, Classical.choice (p x).property⟩⟩
+
+abbrev dpair (a : NonemptyType) (p : a → NonemptyType) (x : a) (u : p x) :
+    DProd a p :=
+  ⟨x, u⟩
+
+theorem ind_DProd (a : NonemptyType) (p : a → NonemptyType)
+    (q : DProd a p → Prop) (f : ∀ x u, q (dpair a p x u)) : ∀ z, q z
+  | ⟨x, u⟩ => f x u
+
+abbrev proj1 (a : NonemptyType) (p : a → NonemptyType) (z : DProd a p) : a :=
+  z.1
+
+abbrev proj2 (a : NonemptyType) (p : a → NonemptyType) (z : DProd a p) :
+    p (proj1 a p z) :=
+  z.2
 
 def transport (a : NonemptyType) (p : a → NonemptyType) (x y : a)
     (h : x = y) (u : p x) : p y :=
@@ -563,7 +679,23 @@ theorem eq_dpair (a : NonemptyType) (p : a → NonemptyType) (x y : a)
       (Sigma.mk x u : Sigma fun x => p x) = Sigma.mk y v := by
   subst h; intro e; subst e; rfl
 
+/- ------------------------------------------------------------------------ -/
 /-! Subset -/
+
+abbrev Subset (a : NonemptyType) (p : a → Prop) : Type := Subtype p
+
+abbrev mk (a : NonemptyType) (p : a → Prop) (x : a) (h : p x) : Subset a p :=
+  ⟨x, h⟩
+
+theorem ind_Subset (a : NonemptyType) (p : a → Prop) (q : Subset a p → Prop)
+    (f : ∀ x h, q (mk a p x h)) : ∀ z, q z
+  | ⟨x, h⟩ => f x h
+
+abbrev elt (a : NonemptyType) (p : a → Prop) (z : Subset a p) : a := z.1
+
+theorem prf (a : NonemptyType) (p : a → Prop) (z : Subset a p) :
+    p (elt a p z) :=
+  z.2
 
 def subset (a : NonemptyType) (p : a → Prop) (_ : ex a p) : Type :=
   Subtype p
@@ -572,6 +704,30 @@ instance (a : NonemptyType) (p : a → Prop) (h : ex a p) :
     Nonempty (subset a p h) :=
   let ⟨x, hx⟩ := h; ⟨⟨x, hx⟩⟩
 
+/- ------------------------------------------------------------------------ -/
+/-! Quotient -/
+
+def Quot (a : NonemptyType) (r : a → a → Prop) : Type := _root_.Quot r
+
+instance (a : NonemptyType) (r : a → a → Prop) : Nonempty (Quot a r) :=
+  ⟨_root_.Quot.mk r (Classical.choice a.property)⟩
+
+abbrev cl (a : NonemptyType) (r : a → a → Prop) (x : a) : Quot a r :=
+  _root_.Quot.mk r x
+
+theorem ind_Quot (a : NonemptyType) (r : a → a → Prop) (p : Quot a r → Prop)
+    (f : ∀ x, p (cl a r x)) : ∀ q, p q :=
+  _root_.Quot.ind f
+
+theorem sound (a : NonemptyType) (r : a → a → Prop) (x y : a) (h : r x y) :
+    cl a r x = cl a r y :=
+  _root_.Quot.sound h
+
+abbrev lift (a : NonemptyType) (r : a → a → Prop) (b : NonemptyType)
+    (f : a → b) (h : ∀ x y, r x y → f x = f y) (q : Quot a r) : b :=
+  _root_.Quot.lift f h q
+
+/- ------------------------------------------------------------------------ -/
 /-! Epsilon -/
 
 noncomputable def eps (a : NonemptyType) (p : a → Prop) : a :=
@@ -581,17 +737,20 @@ theorem eps_spec (a : NonemptyType) (p : a → Prop) (h : ex a p) :
     p (eps a p) :=
   Classical.epsilon_spec h
 
+/- ------------------------------------------------------------------------ -/
 /-! PropExt -/
 
 theorem propExt (p q : Prop) (h1 : p → q) (h2 : q → p) : p = q :=
   propext ⟨h1, h2⟩
 
+/- ------------------------------------------------------------------------ -/
 /-! FunExt -/
 
 theorem funExt (a b : NonemptyType) (f g : a → b)
     (h : ∀ x, f x = g x) : f = g :=
   funext h
 
+/- ------------------------------------------------------------------------ -/
 /-! Univ -/
 
 inductive L : Type
@@ -606,6 +765,7 @@ def η : (l : L) → U l → Type
   | .prop => fun p => PLift p.down
   | .set => fun a => a.type
 
+/- ------------------------------------------------------------------------ -/
 /-! Tactic -/
 
 inductive Tactic : Type 1
@@ -641,7 +801,17 @@ def times : Nat → Tactic → Tactic
   | .zero, _ => .tac_try .tac_fail
   | .succ n, t => .seq t (times n t)
 
+/- ------------------------------------------------------------------------ -/
 /-! List -/
+
+abbrev nil (a : NonemptyType) : List a := []
+
+abbrev cons (a : NonemptyType) (x : a) (l : List a) : List a := x :: l
+
+theorem ind_List (a : NonemptyType) (p : List a → Prop) (h0 : p (nil a))
+    (hs : ∀ x l, p l → p (cons a x l)) : ∀ l, p l
+  | [] => h0
+  | x :: l => hs x l (ind_List a p h0 hs l)
 
 section List
 
@@ -970,6 +1140,7 @@ def foldl (a b : NonemptyType) (op : a → b → a) :
   | acc, [] => acc
   | acc, h :: t => foldl a b op (op acc h) t
 
+/- ------------------------------------------------------------------------ -/
 /-! Conj -/
 
 def conj : List Prop → Prop
@@ -977,6 +1148,7 @@ def conj : List Prop → Prop
   | [p] => p
   | p :: c :: l => p ∧ conj (c :: l)
 
+/- ------------------------------------------------------------------------ -/
 /-! Disj -/
 
 def disj : List Prop → Prop
@@ -984,6 +1156,7 @@ def disj : List Prop → Prop
   | [p] => p
   | p :: c :: l => p ∨ disj (c :: l)
 
+/- ------------------------------------------------------------------------ -/
 /-! NaryFun -/
 
 inductive VSet : Nat → Type 1
@@ -1039,6 +1212,7 @@ def nquant (q : (a : NonemptyType) → (a → Prop) → Prop) :
   | _, .vnil, p => p
   | _, .vcons t n ts, p => q t (fun x => nquant q n ts (p x))
 
+/- ------------------------------------------------------------------------ -/
 /-! BHK -/
 
 def BHK_True := ∀ r:Prop, r -> r
@@ -1046,144 +1220,5 @@ def BHK_False := ∀ r:Prop, r
 def BHK_and (p q:Prop) := ∀ r:Prop, (p -> q -> r) -> r
 def BHK_or (p q:Prop) := ∀ r:Prop, (p -> r) -> (q -> r) -> r
 def BHK_ex (a:NonemptyType) (p:a -> Prop) := ∀ r:Prop, (∀ x, p x -> r) -> r
-
-/-! Versions with explicit arguments of Lean functions having implicit
-arguments (mapping a Lambdapi symbol to @f would prevent Lean from
-inserting implicit lambdas). -/
-
-theorem false_elim (p : Prop) (h : False) : p := h.elim
-
-theorem and_intro (p q : Prop) (hp : p) (hq : q) : p ∧ q := ⟨hp, hq⟩
-
-theorem and_left (p q : Prop) (h : p ∧ q) : p := h.1
-
-theorem and_right (p q : Prop) (h : p ∧ q) : q := h.2
-
-theorem or_inl (p q : Prop) (h : p) : p ∨ q := .inl h
-
-theorem or_inr (p q : Prop) (h : q) : p ∨ q := .inr h
-
-theorem or_elim (p q r : Prop) (h : p ∨ q) (f : p → r) (g : q → r) : r :=
-  h.elim f g
-
-theorem eq_refl (a : NonemptyType) (x : a) : x = x := rfl
-
-theorem ind_Nat (p : Nat → Prop) (h0 : p .zero)
-    (hs : ∀ n, p n → p (.succ n)) : ∀ n, p n
-  | .zero => h0
-  | .succ n => hs n (ind_Nat p h0 hs n)
-
-abbrev none (a : NonemptyType) : Option a := .none
-
-abbrev some (a : NonemptyType) (x : a) : Option a := .some x
-
-abbrev pair (a b : NonemptyType) (x : a) (y : b) : a × b := (x, y)
-
-theorem ind_Prod (a b : NonemptyType) (p : a × b → Prop)
-    (f : ∀ x y, p (pair a b x y)) : ∀ z, p z
-  | (x, y) => f x y
-
-abbrev fst (a b : NonemptyType) (z : a × b) : a := z.1
-
-abbrev snd (a b : NonemptyType) (z : a × b) : b := z.2
-
-abbrev inl (a b : NonemptyType) (x : a) : Sum a b := .inl x
-
-abbrev inr (a b : NonemptyType) (y : b) : Sum a b := .inr y
-
-theorem ind_Sum (a b : NonemptyType) (p : Sum a b → Prop)
-    (f : ∀ x, p (inl a b x))
-    (g : ∀ y, p (inr a b y)) : ∀ z, p z
-  | .inl x => f x
-  | .inr y => g y
-
-def DProd (a : NonemptyType) (p : a → NonemptyType) : Type :=
-  Sigma fun x => p x
-
-instance (a : NonemptyType) (p : a → NonemptyType) : Nonempty (DProd a p) :=
-  let x := Classical.choice a.property
-  ⟨⟨x, Classical.choice (p x).property⟩⟩
-
-abbrev dpair (a : NonemptyType) (p : a → NonemptyType) (x : a) (u : p x) :
-    DProd a p :=
-  ⟨x, u⟩
-
-theorem ind_DProd (a : NonemptyType) (p : a → NonemptyType)
-    (q : DProd a p → Prop) (f : ∀ x u, q (dpair a p x u)) : ∀ z, q z
-  | ⟨x, u⟩ => f x u
-
-abbrev proj1 (a : NonemptyType) (p : a → NonemptyType) (z : DProd a p) : a :=
-  z.1
-
-abbrev proj2 (a : NonemptyType) (p : a → NonemptyType) (z : DProd a p) :
-    p (proj1 a p z) :=
-  z.2
-
-abbrev Subset (a : NonemptyType) (p : a → Prop) : Type := Subtype p
-
-abbrev mk (a : NonemptyType) (p : a → Prop) (x : a) (h : p x) : Subset a p :=
-  ⟨x, h⟩
-
-theorem ind_Subset (a : NonemptyType) (p : a → Prop) (q : Subset a p → Prop)
-    (f : ∀ x h, q (mk a p x h)) : ∀ z, q z
-  | ⟨x, h⟩ => f x h
-
-abbrev elt (a : NonemptyType) (p : a → Prop) (z : Subset a p) : a := z.1
-
-theorem prf (a : NonemptyType) (p : a → Prop) (z : Subset a p) :
-    p (elt a p z) :=
-  z.2
-
-theorem ind_Pos (p : Pos → Prop) (hI : ∀ x, p x → p (.I x))
-    (hO : ∀ x, p x → p (.O x)) (hH : p .H) : ∀ x, p x
-  | .I x => hI x (ind_Pos p hI hO hH x)
-  | .O x => hO x (ind_Pos p hI hO hH x)
-  | .H => hH
-
-theorem ind_Z (p : Z → Prop) (h0 : p .Z0) (hp : ∀ x, p (.Zpos x))
-    (hn : ∀ x, p (.Zneg x)) : ∀ x, p x
-  | .Z0 => h0
-  | .Zpos x => hp x
-  | .Zneg x => hn x
-
-theorem ind_N (p : N → Prop) (h0 : p .N0) (hp : ∀ x, p (.Npos x)) :
-    ∀ x, p x
-  | .N0 => h0
-  | .Npos x => hp x
-
-theorem ind_mask (p : mask → Prop) (h0 : p .IsNul)
-    (hp : ∀ x, p (.IsPos x)) (hn : p .IsNeg) : ∀ x, p x
-  | .IsNul => h0
-  | .IsPos x => hp x
-  | .IsNeg => hn
-
-abbrev nil (a : NonemptyType) : List a := []
-
-abbrev cons (a : NonemptyType) (x : a) (l : List a) : List a := x :: l
-
-theorem ind_List (a : NonemptyType) (p : List a → Prop) (h0 : p (nil a))
-    (hs : ∀ x l, p l → p (cons a x l)) : ∀ l, p l
-  | [] => h0
-  | x :: l => hs x l (ind_List a p h0 hs l)
-
-def Quot (a : NonemptyType) (r : a → a → Prop) : Type := _root_.Quot r
-
-instance (a : NonemptyType) (r : a → a → Prop) : Nonempty (Quot a r) :=
-  ⟨_root_.Quot.mk r (Classical.choice a.property)⟩
-
-abbrev cl (a : NonemptyType) (r : a → a → Prop) (x : a) : Quot a r :=
-  _root_.Quot.mk r x
-
-theorem ind_Quot (a : NonemptyType) (r : a → a → Prop) (p : Quot a r → Prop)
-    (f : ∀ x, p (cl a r x)) : ∀ q, p q :=
-  _root_.Quot.ind f
-
-theorem sound (a : NonemptyType) (r : a → a → Prop) (x y : a) (h : r x y) :
-    cl a r x = cl a r y :=
-  _root_.Quot.sound h
-
-abbrev lift (a : NonemptyType) (r : a → a → Prop) (b : NonemptyType)
-    (f : a → b) (h : ∀ x y, r x y → f x = f y) (q : Quot a r) : b :=
-  _root_.Quot.lift f h q
 
 end LP
