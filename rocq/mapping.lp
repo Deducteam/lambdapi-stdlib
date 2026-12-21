@@ -24,9 +24,8 @@ builtin "nat" ≔ Sets.{|ι|};
 builtin "el" ≔ Sets.el;
 
 // Poly
-builtin "Scheme" ≔ Poly.Scheme;
-builtin "Els" ≔ Poly.{|τₛ|};
-builtin "mono" ≔ Poly.{|↑|};
+builtin "Type" ≔ Poly.Scheme;
+builtin "type" ≔ Poly.{|↑|};
 builtin "poly" ≔ Poly.{|∀ₛ|};
 builtin "forall_set" ≔ Poly.{|∀ₚ|};
 
@@ -380,3 +379,13 @@ builtin "nsubst" ≔ NaryFun.subst;
 builtin "nquant" ≔ NaryFun.{|quantₙ|};
 builtin "nall" ≔ NaryFun.{|∀ₙ|};
 builtin "nex" ≔ NaryFun.{|∃ₙ|};
+
+// BHK
+builtin "Prop" ≔ BHK.Prop;
+builtin "BHK_True" ≔ BHK.{|⊤|};
+builtin "BHK_False" ≔ BHK.{|⊥|};
+builtin "imp" ≔ BHK.{|⇒|};
+builtin "BHK_and" ≔ BHK.{|∧|};
+builtin "BHK_or" ≔ BHK.{|∨|};
+builtin "@all" ≔ BHK.{|∀|};
+builtin "BHK_ex" ≔ BHK.{|∃|};
