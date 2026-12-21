@@ -2,7 +2,7 @@
 // standard library or in Lambdapi/mapping.lean (namespace LP).
 
 // Set
-builtin "Type" ≔ Set.Set;
+builtin "NonemptyType" ≔ Set.Set;
 builtin "LP.El" ≔ Set.{|τ|};
 builtin "_root_.Nat" ≔ Set.{|ι|};
 builtin "LP.el" ≔ Set.el;
