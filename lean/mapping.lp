@@ -2,17 +2,15 @@
 // standard library or in Lambdapi/mapping.lean (namespace LP).
 
 // Set
-builtin "Type" ≔ Set.Set;
-builtin "LP.El" ≔ Set.{|τ|};
+builtin "NonemptyType" ≔ Set.Set;
 builtin "_root_.Nat" ≔ Set.{|ι|};
 builtin "LP.el" ≔ Set.el;
 
 // Prop
 builtin "Prop" ≔ Prop.Prop;
-builtin "LP.Prf" ≔ Prop.{|π|};
 builtin "True" ≔ Prop.{|⊤|};
-builtin "_root_.True.intro" ≔ Prop.{|⊤ᵢ|};
 builtin "False" ≔ Prop.{|⊥|};
+builtin "_root_.True.intro" ≔ Prop.{|⊤ᵢ|};
 builtin "LP.false_elim" ≔ Prop.{|⊥ₑ|};
 builtin "LP.imp" ≔ Prop.{|⇒|};
 builtin "Not" ≔ Prop.{|¬|};
@@ -24,17 +22,6 @@ builtin "Or" ≔ Prop.{|∨|};
 builtin "LP.or_inl" ≔ Prop.{|∨ᵢ₁|};
 builtin "LP.or_inr" ≔ Prop.{|∨ᵢ₂|};
 builtin "LP.or_elim" ≔ Prop.{|∨ₑ|};
-
-// Poly
-builtin "LP.Scheme" ≔ Poly.Scheme;
-builtin "LP.Els" ≔ Poly.{|τₛ|};
-builtin "LP.mono" ≔ Poly.{|↑|};
-builtin "LP.poly" ≔ Poly.{|∀ₛ|};
-builtin "LP.forall_set" ≔ Poly.{|∀ₚ|};
-
-// PolyEpsilon
-builtin "LP.poly_eps" ≔ PolyEpsilon.{|εₚ|};
-builtin "LP.poly_eps_spec" ≔ PolyEpsilon.{|εₚᵢ|};
 
 // FOL
 builtin "LP.all" ≔ FOL.{|∀|};
@@ -50,7 +37,17 @@ builtin "LP.arrowd" ≔ HOL.{|⤳d|};
 builtin "LP.eq" ≔ Eq.{|=|};
 builtin "LP.eq_refl" ≔ Eq.eq_refl;
 builtin "LP.ind_eq" ≔ Eq.ind_eq;
-builtin "LP.feq" ≔ Eq.feq;
+
+// Poly
+builtin "LP.Scheme" ≔ Poly.Scheme;
+builtin "LP.Els" ≔ Poly.{|τₛ|};
+builtin "LP.mono" ≔ Poly.{|↑|};
+builtin "LP.poly" ≔ Poly.{|∀ₛ|};
+builtin "LP.forall_set" ≔ Poly.{|∀ₚ|};
+
+// PolyEpsilon
+builtin "LP.poly_eps" ≔ PolyEpsilon.{|εₚ|};
+builtin "LP.poly_eps_spec" ≔ PolyEpsilon.{|εₚᵢ|};
 
 // Bool
 builtin "_root_.Bool" ≔ Bool.{|𝔹|};
@@ -187,6 +184,7 @@ builtin "LP.Tactic.tac_solve" ≔ Tactic.{|#solve|};
 builtin "LP.Tactic.tac_symmetry" ≔ Tactic.{|#symmetry|};
 builtin "LP.Tactic.tac_try" ≔ Tactic.{|#try|};
 builtin "LP.Tactic.tac_why3" ≔ Tactic.{|#why3|};
+builtin "LP.Tactic.tac_with_goal" ≔ Tactic.{|#with_goal|};
 builtin "LP.times" ≔ Tactic.times;
 
 // Epsilon
@@ -366,3 +364,13 @@ builtin "LP.nlift2" ≔ NaryFun.lift2;
 builtin "LP.ncong" ≔ NaryFun.cong;
 builtin "LP.nsubst" ≔ NaryFun.subst;
 builtin "LP.nquant" ≔ NaryFun.{|quantₙ|};
+
+// BHK
+builtin "Prop" ≔ BHK.Prop;
+builtin "LP.BHK_True" ≔ BHK.{|⊤|};
+builtin "LP.BHK_False" ≔ BHK.{|⊥|};
+builtin "LP.imp" ≔ BHK.{|⇒|};
+builtin "LP.BHK_and" ≔ BHK.{|∧|};
+builtin "LP.BHK_or" ≔ BHK.{|∨|};
+builtin "LP.all" ≔ BHK.{|∀|};
+builtin "LP.BHK_ex" ≔ BHK.{|∃|};

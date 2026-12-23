@@ -7,3 +7,5 @@ pp.unicode.fun = true
 relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = true
 maxSynthPendingDepth = 3
+#linter.all = false
+linter.unusedVariables = false
