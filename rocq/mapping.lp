@@ -14,8 +14,6 @@ builtin "or" ≔ Props.{|∨|};
 builtin "@or_introl" ≔ Props.{|∨ᵢ₁|};
 builtin "@or_intror" ≔ Props.{|∨ᵢ₂|};
 builtin "or_elim" ≔ Props.{|∨ₑ|};
-builtin "@ex_intro" ≔ Props.{|∃ᵢ|};
-builtin "@ex_elim" ≔ Props.{|∃ₑ|};
 builtin "iff" ≔ Props.{|⇔|};
 
 // Set
@@ -26,6 +24,7 @@ builtin "el" ≔ Sets.el;
 // Poly
 builtin "Type" ≔ Poly.Scheme;
 builtin "type" ≔ Poly.{|↑|};
+builtin "" ≔ Poly.{|τₛ|};
 builtin "poly" ≔ Poly.{|∀ₛ|};
 builtin "forall_set" ≔ Poly.{|∀ₚ|};
 
@@ -94,6 +93,7 @@ builtin "tac_solve" ≔ Tactic.{|#solve|};
 builtin "tac_symmetry" ≔ Tactic.{|#symmetry|};
 builtin "tac_try" ≔ Tactic.{|#try|};
 builtin "tac_why3" ≔ Tactic.{|#why3|};
+builtin "tac_with_goal" ≔ Tactic.{|#with_goal|};
 builtin "tac_compose" ≔ Tactic.{|&|};
 builtin "tac_nothing" ≔ Tactic.nothing;
 builtin "tac_times" ≔ Tactic.times;
@@ -112,6 +112,7 @@ builtin "arrowd" ≔ HOL.{|⤳d|};
 builtin "@eq" ≔ Eq.{|=|};
 builtin "@eq_refl" ≔ Eq.eq_refl;
 builtin "@ind_eq" ≔ Eq.ind_eq;
+builtin "@ind_eq_dep" ≔ Eq.ind_eq_dep;
 builtin "@neq" ≔ Eq.{|≠|};
 
 // Bool
@@ -304,7 +305,6 @@ builtin "Z" ≔ Z.int;
 builtin "isZ0" ≔ Z.isZ0;
 builtin "isZpos" ≔ Z.isZpos;
 builtin "isZneg" ≔ Z.isZneg;
-builtin "sign" ≔ Z.sign;
 builtin "Z.opp" ≔ Z.{|—|};
 builtin "Z.double" ≔ Z.double;
 builtin "Z.succ_double" ≔ Z.succ_double;
@@ -330,6 +330,9 @@ builtin "Quot_lift2" ≔ Quotient.lift2;
 // QuotientExample
 builtin "int_add_com" ≔ QuotientExample.{|+_com|};
 
+// Transport
+builtin "@transport" ≔ Transport.transport;
+
 // DepProd
 builtin "@sigT" ≔ DepProd.DProd;
 builtin "@sigT" ≔ DepProd.dprod;
@@ -337,8 +340,6 @@ builtin "@existT" ≔ DepProd.dpair;
 builtin "@sigT_ind" ≔ DepProd.ind_DProd;
 builtin "@projT1" ≔ DepProd.{|proj₁|};
 builtin "@projT2" ≔ DepProd.{|proj₂|};
-builtin "@transport" ≔ DepProd.transport;
-builtin "@eq_dpair" ≔ DepProd.eq_dpair;
 
 // Subset
 builtin "@sig" ≔ Subset.Subset;

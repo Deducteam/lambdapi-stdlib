@@ -41,6 +41,10 @@ Definition arrow (A B: Type'): Type' := arrowd A (fun _ => B).
 Lemma ind_eq : forall {a : Type'} {x y : a}, (x = y) -> forall p, (p y) -> p x.
 Proof. intros a x y e p py. rewrite e. exact py. Qed.
 
+Lemma ind_eq_dep {a : Type'} {x : a} (p : forall y, x = y -> Prop) :
+  p x eq_refl -> forall {y : a} (h : x = y), p y h.
+Proof. intros px y h. destruct h. exact px. Qed.
+
 Definition neq {a : Type'} (x y : a) := ~ (x = y).
 
 (* Bool *)
@@ -226,7 +230,7 @@ Inductive Tactic : Type :=
 | tac_assume (s : Stdlib.Strings.String.string) l (a : univ l)
     (f : univ_el l a -> Tactic)
 | tac_assumption
-| tac_change l (a : univ l) (x : univ_el l a)
+| tac_change l (a : univ l)
 | tac_compose (t u : Tactic)
 | tac_fail
 | tac_first_hyp (f : forall l (a : univ l), univ_el l a -> Tactic)
@@ -248,7 +252,8 @@ Inductive Tactic : Type :=
 | tac_solve
 | tac_symmetry
 | tac_try (t : Tactic)
-| tac_why3.
+| tac_why3
+| tac_with_goal l (f : univ l -> Tactic).
 
 Definition tac_nothing := tac_try tac_fail.
 
@@ -636,19 +641,17 @@ Fixpoint nquant (q : forall a : Type', (a -> Prop) -> Prop) n (ts : VSet n)
 Definition nall n := nquant (@all) n.
 Definition nex n := nquant (@ex) n.
 
-(* DepProd *)
-
-Definition sigT' (A : Type') (P : A -> Type') :=
-  {| type := sigT P; el := existT P (el A) (el (P (el A))) |}.
-Canonical sigT'.
+(* Transport *)
 
 Definition transport {A : Type'} (P : A -> Type') {x y : A} (h : x = y)
   : P x -> P y :=
   match h in _ = z return P x -> P z with eq_refl => fun u => u end.
 
-Lemma eq_dpair {A : Type'} {P : A -> Type'} (x y : A) (u : P x) (v : P y)
-  (h : x = y) : transport P h u = v -> existT P x u = existT P y v.
-Proof. destruct h. intro e. rewrite <- e. reflexivity. Qed.
+(* DepProd *)
+
+Definition sigT' (A : Type') (P : A -> Type') :=
+  {| type := sigT P; el := existT P (el A) (el (P (el A))) |}.
+Canonical sigT'.
 
 (* Quotient *)
 

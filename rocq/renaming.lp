@@ -1,5 +1,4 @@
 // DO NOT EDIT. FILE AUTOMATICALLY GENERATED.
-builtin "tac_with_goal" ≔ {|#with_goal|};
 builtin "muleqZ0" ≔ {|*=Z0|};
 builtin "mulZ0" ≔ {|*Z0|};
 builtin "mul_Zpos_succ" ≔ {|*_Zpos_succ|};
@@ -154,7 +153,6 @@ builtin "eta_subset" ≔ {|η_subset|};
 builtin "eta_sum" ≔ {|η_sum|};
 builtin "pi_rotr" ≔ {|π_rotr|};
 builtin "pi_rot" ≔ {|π_rot|};
-builtin "τₛ" ≔ {|τₛ|};
 builtin "minus_idem" ≔ {|—_idem|};
 builtin "pair_inj1" ≔ {|‚_inj₁|};
 builtin "pair_inj2" ≔ {|‚_inj₂|};
