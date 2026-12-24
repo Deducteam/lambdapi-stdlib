@@ -29,8 +29,13 @@ opaque symbol eq_dpair_refl [a] [p] (x: τ a) (u v: τ (p x)) :
   π (u = v) → π (@dpair a p x u = dpair x v) ≔
 begin assume a p x u v h; refine feq (dpair x) h end;
 
-symbol transport [a] (p: τ a → Set) [x y: τ a] : π (x = y) → τ (p x) → τ (p y);
-rule transport _ (eq_refl _) $u ↪ $u;
+require open Stdlib.FOL Stdlib.Transport;
 
-symbol eq_dpair [a] [p] (x y: τ a) (u: τ (p x)) (v: τ (p y)) (h: π (x = y)) :
-  π (transport p h u = v) → π (@dpair a p x u = dpair y v);
+opaque symbol eq_dpair [a] [p] (x y: τ a) (u: τ (p x)) (v: τ (p y))
+  (h: π (x = y)): π (transport p h u = v) → π (@dpair a p x u = dpair y v) ≔
+begin
+  assume a p x y u v h;
+  refine ind_eq_dep (λ z k, `∀ w: τ (p z),
+    transport p k u = w ⇒ dpair x u = @dpair a p z w) _ h v;
+  assume w e; refine eq_dpair_refl x u w e
+end;
