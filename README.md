@@ -34,6 +34,7 @@
 - `String`: builtin string type
 - `Subset`: subset types
 - `Tactic`: tactic type
+- `Transport`: transport
 - `Univ`: universes
 - `Z`: binary integers
 

@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - Poly: rank-1 polymorphic type schemes and quantification over types
 - PolyEpsilon: a type-level choice operator and its specification
 - Conj: conj_transform for transforming an indexed conjunct
+- Eq: dependent induction principle
+- Transport (previously in DepProd)
 
 ### Changed
 - PropExt: renamed a few lemmas, and removed a few equational lemmas that were instances of other lemmas (#89)

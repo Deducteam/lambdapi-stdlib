@@ -8,7 +8,15 @@ notation = infix 10;
 
 constant symbol eq_refl [a] (x:τ a) : π (x = x);
 
-symbol ind_eq [a] [x y:τ a] : π (x = y) → Π p, π (p y) → π (p x);
+symbol ind_eq_dep [a] [x: τ a] (p: Π y, π (x = y) → Prop) :
+  π (p x (eq_refl x)) → Π [y] (h: π (x = y)), π (p y h);
+
+rule ind_eq_dep _ $u (eq_refl _) ↪ $u;
+
+opaque symbol ind_eq [a] [x y:τ a] : π (x = y) → Π p, π (p y) → π (p x) ≔
+begin
+  assume a x y xy p; refine ind_eq_dep (λ z _, p z ⇒ p x) (λ h, h) xy
+end;
 
 builtin "eq"    ≔ =;
 builtin "refl"  ≔ eq_refl;
