@@ -81,6 +81,10 @@ theorem feq (a b : NonemptyType) (f : a → b) (x y : a) (h : x = y) :
 theorem ind_eq (a : NonemptyType) (x y : a) (h : x = y) (p : a → Prop)
     (hy : p y) : p x := h ▸ hy
 
+theorem ind_eq_dep (a : NonemptyType) (x : a) (p : ∀ y, x = y → Prop)
+    (hx : p x (eq_refl a x)) (y : a) (h : x = y) : p y h := by
+  subst h; exact hx
+
 /- ------------------------------------------------------------------------ -/
 /-! Poly -/
 
@@ -645,6 +649,13 @@ def is_inl (a b : NonemptyType) : Sum a b → Prop
   | .inr _ => False
 
 /- ------------------------------------------------------------------------ -/
+/-! Transport -/
+
+def transport (a : NonemptyType) (p : a → NonemptyType) (x y : a)
+    (h : x = y) (u : p x) : p y :=
+  @Eq.rec a x (fun y _ => p y) u y h
+
+/- ------------------------------------------------------------------------ -/
 /-! DepProd -/
 
 def DProd (a : NonemptyType) (p : a → NonemptyType) : Type :=
@@ -668,16 +679,6 @@ abbrev proj1 (a : NonemptyType) (p : a → NonemptyType) (z : DProd a p) : a :=
 abbrev proj2 (a : NonemptyType) (p : a → NonemptyType) (z : DProd a p) :
     p (proj1 a p z) :=
   z.2
-
-def transport (a : NonemptyType) (p : a → NonemptyType) (x y : a)
-    (h : x = y) (u : p x) : p y :=
-  @Eq.rec a x (fun y _ => p y) u y h
-
-theorem eq_dpair (a : NonemptyType) (p : a → NonemptyType) (x y : a)
-    (u : p x) (v : p y) (h : x = y) :
-    transport a p x y h u = v →
-      (Sigma.mk x u : Sigma fun x => p x) = Sigma.mk y v := by
-  subst h; intro e; subst e; rfl
 
 /- ------------------------------------------------------------------------ -/
 /-! Subset -/
@@ -774,7 +775,7 @@ inductive Tactic : Type 1
   | tac_apply : (l : L) → (a : U l) → η l a → Tactic
   | tac_assume : String → (l : L) → (a : U l) → (η l a → Tactic) → Tactic
   | tac_assumption : Tactic
-  | tac_change : (l : L) → (a : U l) → η l a → Tactic
+  | tac_change : (l : L) → U l → Tactic
   | seq : Tactic → Tactic → Tactic
   | tac_fail : Tactic
   | tac_first_hyp : ((l : L) → (a : U l) → η l a → Tactic) → Tactic

@@ -37,6 +37,7 @@ builtin "LP.arrowd" ≔ HOL.{|⤳d|};
 builtin "LP.eq" ≔ Eq.{|=|};
 builtin "LP.eq_refl" ≔ Eq.eq_refl;
 builtin "LP.ind_eq" ≔ Eq.ind_eq;
+builtin "LP.ind_eq_dep" ≔ Eq.ind_eq_dep;
 
 // Poly
 builtin "LP.Scheme" ≔ Poly.Scheme;
@@ -126,6 +127,9 @@ builtin "LP.ind_Sum" ≔ Coprod.ind_Sum;
 builtin "LP.sum_case" ≔ Coprod.sum_case;
 builtin "LP.is_inl" ≔ Coprod.is_inl;
 
+// Transport
+builtin "LP.transport" ≔ Transport.transport;
+
 // DepProd
 builtin "LP.DProd" ≔ DepProd.DProd;
 builtin "LP.DProd" ≔ DepProd.dprod;
@@ -133,8 +137,6 @@ builtin "LP.dpair" ≔ DepProd.dpair;
 builtin "LP.ind_DProd" ≔ DepProd.ind_DProd;
 builtin "LP.proj1" ≔ DepProd.{|proj₁|};
 builtin "LP.proj2" ≔ DepProd.{|proj₂|};
-builtin "LP.transport" ≔ DepProd.transport;
-builtin "LP.eq_dpair" ≔ DepProd.eq_dpair;
 
 // Subset
 builtin "LP.Subset" ≔ Subset.Subset;
